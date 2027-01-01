@@ -1,0 +1,1047 @@
+[
+ {
+  "name": "impeccable",
+  "type": "ui",
+  "about": "Use to design, redesign, critique, audit, polish or animate a frontend: websites, landing pages…"
+ },
+ {
+  "name": "unslop",
+  "type": "ui",
+  "about": "Turns vibecoded, AI-looking UI into a designed interface with its own character"
+ },
+ {
+  "name": "ui-ux-pro-max",
+  "type": "ui",
+  "about": "UI/UX design intelligence for web, mobile, and desktop"
+ },
+ {
+  "name": "design-taste-frontend",
+  "type": "ui",
+  "about": "Art direction for websites and landing pages, so they do not look generic"
+ },
+ {
+  "name": "frontend-design",
+  "type": "ui",
+  "about": "Guidance for distinctive, intentional visual design when building new UI or reshaping an existing one"
+ },
+ {
+  "name": "hallmark",
+  "type": "ui",
+  "about": "Design skill for websites and new pages that look designed, not generated"
+ },
+ {
+  "name": "web-design-engineer",
+  "type": "ui",
+  "about": "Build or redesign polished browser-rendered visual artifacts with HTML/CSS/JavaScript/React: pages…"
+ },
+ {
+  "name": "unslop-ui",
+  "type": "ui",
+  "about": "Strip AI-generated UI copy, decorative chrome (eyebrows, 01/02/03 numbering, badges, dots, arrows, edge…"
+ },
+ {
+  "name": "redesign-existing-projects",
+  "type": "ui",
+  "about": "Audit an existing site or app and lift its design without breaking it"
+ },
+ {
+  "name": "high-end-visual-design",
+  "type": "ui",
+  "about": "Teaches the AI to design like a high-end agency"
+ },
+ {
+  "name": "minimalist-ui",
+  "type": "ui",
+  "about": "Clean editorial-style interfaces"
+ },
+ {
+  "name": "industrial-brutalist-ui",
+  "type": "ui",
+  "about": "Raw mechanical interfaces fusing Swiss typographic print with military terminal aesthetics"
+ },
+ {
+  "name": "gpt-taste",
+  "type": "ui",
+  "about": "Bold landing pages with strong type and advanced GSAP motion"
+ },
+ {
+  "name": "stitch-design-taste",
+  "type": "ui",
+  "about": "Semantic Design System Skill for Google Stitch"
+ },
+ {
+  "name": "image-to-code",
+  "type": "ui",
+  "about": "Make design images of a site first, then build the site to match them"
+ },
+ {
+  "name": "imagegen-frontend-web",
+  "type": "ui",
+  "about": "Elite frontend image-direction skill for generating premium, conversion-aware website design references"
+ },
+ {
+  "name": "imagegen-frontend-mobile",
+  "type": "ui",
+  "about": "Elite mobile app image-generation skill for creating premium, app-native screen concepts and flows"
+ },
+ {
+  "name": "ui-styling",
+  "type": "ui",
+  "about": "Create beautiful, accessible user interfaces with shadcn/ui components (built on Radix UI + Tailwind)…"
+ },
+ {
+  "name": "design-system",
+  "type": "ui",
+  "about": "Token architecture, component specifications, and slide generation"
+ },
+ {
+  "name": "astryx",
+  "type": "ui",
+  "about": "Astryx, a design system and UI library, is available on this computer through the astryx command; use it…"
+ },
+ {
+  "name": "material-expressive-skill",
+  "type": "ui",
+  "about": "Design, implement, modernize, and review production interfaces with Material 3 and Material 3 Expressive"
+ },
+ {
+  "name": "apple-design",
+  "type": "ui",
+  "about": "Apple's approach to interface design and fluid, physical motion, translated for the web"
+ },
+ {
+  "name": "emil-design-eng",
+  "type": "ui",
+  "about": "Build and polish UI motion and the invisible details that make an interface feel great"
+ },
+ {
+  "name": "modern-web-design",
+  "type": "ui",
+  "about": "Modern web design trends, principles, and implementation patterns for 2024-2025"
+ },
+ {
+  "name": "learn-taste",
+  "type": "ui",
+  "about": "Turn a session's design corrections into rules, with their why, in DESIGN.md, a project skill, or a lint check"
+ },
+ {
+  "name": "ui-research",
+  "type": "ui",
+  "about": "Research a UI question before building"
+ },
+ {
+  "name": "prototype",
+  "type": "ui",
+  "about": "Build multiple genuinely different versions of a UI piece you describe, rendered behind a visual picker so…"
+ },
+ {
+  "name": "break-ui",
+  "type": "ui",
+  "about": "Try to break a piece of UI by feeding it worst-case data"
+ },
+ {
+  "name": "fix-layout-shift",
+  "type": "ui",
+  "about": "Fix interfaces that move when they shouldn't, in one component or across a whole app"
+ },
+ {
+  "name": "mobile-native",
+  "type": "ui",
+  "about": "Make a web app feel native on a phone"
+ },
+ {
+  "name": "write-swift",
+  "type": "ui",
+  "about": "How to write modern Swift well"
+ },
+ {
+  "name": "pick-ui-library",
+  "type": "ui",
+  "about": "Pick the library for a frontend task from a curated list"
+ },
+ {
+  "name": "ask-emil",
+  "type": "ui",
+  "about": "Ask which skill or flow fits your situation"
+ },
+ {
+  "name": "ask-sonner",
+  "type": "ui",
+  "about": "Guide to Sonner, the React toast library"
+ },
+ {
+  "name": "dimensional-drawing",
+  "type": "ui",
+  "about": "Make an Apple-style monochrome dimensional drawing of a UI component or physical product"
+ },
+ {
+  "name": "animated-component-libraries",
+  "type": "ui",
+  "about": "Pre-built animated React component collections combining Magic UI (150+ TypeScript/Tailwind/Motion…"
+ },
+ {
+  "name": "design",
+  "type": "brand",
+  "about": "Comprehensive design skill: brand identity, design tokens, UI styling, logo generation (55 styles, Gemini…"
+ },
+ {
+  "name": "brand",
+  "type": "brand",
+  "about": "Brand voice, visual identity, messaging frameworks, asset management, brand consistency"
+ },
+ {
+  "name": "brandkit",
+  "type": "brand",
+  "about": "Premium brand-kit image generation skill for creating high-end brand-guidelines boards, logo systems…"
+ },
+ {
+  "name": "logo-design",
+  "type": "brand",
+  "about": "Professional logo and brand-mark design, from brief to production files"
+ },
+ {
+  "name": "banner-design",
+  "type": "brand",
+  "about": "Design banners for social media, ads, website heroes, creative assets, and print"
+ },
+ {
+  "name": "gpt-image-2",
+  "type": "brand",
+  "about": "Generate and edit images with GPT Image 2, with ready prompt templates; needs an API key or an image tool"
+ },
+ {
+  "name": "pixelfx",
+  "type": "brand",
+  "about": "Make pixel art effects and sprite animations in code with the pixelfx library, which has 244 ready-made…"
+ },
+ {
+  "name": "improve-animations",
+  "type": "motion",
+  "about": "Review, audit, and fix motion that already exists, in a diff, a component, or a whole app"
+ },
+ {
+  "name": "animation-vocabulary",
+  "type": "motion",
+  "about": "Reverse-lookup glossary that turns a vague description of a web animation or motion effect into its exact…"
+ },
+ {
+  "name": "choreograph",
+  "type": "motion",
+  "about": "Coordinate several elements that animate together"
+ },
+ {
+  "name": "gestures",
+  "type": "motion",
+  "about": "Build drag, swipe, and sheet interactions that track the finger 1:1 and stay interruptible"
+ },
+ {
+  "name": "animate-expo",
+  "type": "motion",
+  "about": "Build animations in React Native and Expo, making the decisions in the order that determines whether they…"
+ },
+ {
+  "name": "gsap-core",
+  "type": "motion",
+  "about": "Official GSAP skill for the core API"
+ },
+ {
+  "name": "gsap-timeline",
+  "type": "motion",
+  "about": "Official GSAP skill for timelines"
+ },
+ {
+  "name": "gsap-scrolltrigger",
+  "type": "motion",
+  "about": "Official GSAP skill for ScrollTrigger"
+ },
+ {
+  "name": "freshtechbro-gsap-scrolltrigger",
+  "type": "motion",
+  "about": "Comprehensive skill for GSAP (GreenSock Animation Platform) and ScrollTrigger plugin"
+ },
+ {
+  "name": "gsap-react",
+  "type": "motion",
+  "about": "Official GSAP skill for React"
+ },
+ {
+  "name": "gsap-plugins",
+  "type": "motion",
+  "about": "Official GSAP skill for GSAP plugins"
+ },
+ {
+  "name": "gsap-utils",
+  "type": "motion",
+  "about": "Official GSAP skill for gsap.utils"
+ },
+ {
+  "name": "gsap-frameworks",
+  "type": "motion",
+  "about": "Official GSAP skill for Vue, Svelte, and other non-React frameworks"
+ },
+ {
+  "name": "gsap-performance",
+  "type": "motion",
+  "about": "Official GSAP skill for performance"
+ },
+ {
+  "name": "motion-framer",
+  "type": "motion",
+  "about": "Modern animation library for React and JavaScript"
+ },
+ {
+  "name": "animejs",
+  "type": "motion",
+  "about": "Versatile JavaScript animation engine for DOM, CSS, SVG, and JavaScript objects"
+ },
+ {
+  "name": "react-spring-physics",
+  "type": "motion",
+  "about": "Physics-based animation library combining React Spring (spring dynamics, gesture integration, 60fps…"
+ },
+ {
+  "name": "lottie-animations",
+  "type": "motion",
+  "about": "After Effects animation rendering for web and React applications"
+ },
+ {
+  "name": "rive-interactive",
+  "type": "motion",
+  "about": "State machine-based vector animation with runtime interactivity and web integration"
+ },
+ {
+  "name": "wiggle",
+  "type": "motion",
+  "about": "Create animated logo files (Lottie JSON, GIF, MP4) from static logo images"
+ },
+ {
+  "name": "line-art-animation",
+  "type": "motion",
+  "about": "Build animated line-art components in SVG and TypeScript"
+ },
+ {
+  "name": "scroll-reveal-libraries",
+  "type": "motion",
+  "about": "Simple scroll-triggered reveal animations using AOS (Animate On Scroll)"
+ },
+ {
+  "name": "locomotive-scroll",
+  "type": "motion",
+  "about": "Comprehensive skill for Locomotive Scroll smooth scrolling library with parallax effects, viewport…"
+ },
+ {
+  "name": "barba-js",
+  "type": "motion",
+  "about": "Page transitions library for creating fluid, smooth transitions between website pages"
+ },
+ {
+  "name": "motion-showreel",
+  "type": "motion",
+  "about": "Make shape, text or UI animation videos in code, as MP4 with editable source"
+ },
+ {
+  "name": "motion-broll",
+  "type": "motion",
+  "about": "Turn a talking-head video and its transcript into motion-graphic B-roll timed to the speaker's words, in a…"
+ },
+ {
+  "name": "explainer-default",
+  "type": "motion",
+  "about": "Make a clean 45–90 second product demo video for any software product, rendered from code to MP4 with music"
+ },
+ {
+  "name": "explainer-engaging",
+  "type": "motion",
+  "about": "Make a 10–30 second continuous-shot explainer for any product, rendered from code to MP4 with sound"
+ },
+ {
+  "name": "explainer-high-energy",
+  "type": "motion",
+  "about": "Make a 12–20 second high-energy motion-graphics promo for any product, rendered from code to MP4 with…"
+ },
+ {
+  "name": "object-separation",
+  "type": "motion",
+  "about": "Separate a person, product or hand from the background in a video, on the user's own computer with SAM 2"
+ },
+ {
+  "name": "dimensional-drawing-motion",
+  "type": "motion",
+  "about": "Turn a finished dimensional drawing sheet into a ~10 s Apple-style motion film"
+ },
+ {
+  "name": "anatomy",
+  "type": "3d",
+  "about": "Turn a movement into live anatomy"
+ },
+ {
+  "name": "teardown",
+  "type": "3d",
+  "about": "Build an interactive 3D simulator of a real machine or mechanism (an engine, a landing gear, a walking…"
+ },
+ {
+  "name": "lightweight-3d-effects",
+  "type": "3d",
+  "about": "Lightweight 3D effects for decorative elements and micro-interactions using Zdog, Vanta.js, and…"
+ },
+ {
+  "name": "threejs-webgl",
+  "type": "3d",
+  "about": "Comprehensive skill for Three.js 3D web development"
+ },
+ {
+  "name": "react-three-fiber",
+  "type": "3d",
+  "about": "Build declarative 3D scenes with React Three Fiber (R3F) - a React renderer for Three.js"
+ },
+ {
+  "name": "web3d-integration-patterns",
+  "type": "3d",
+  "about": "Meta-skill for combining Three.js, GSAP ScrollTrigger, React Three Fiber, Motion, and React Spring for…"
+ },
+ {
+  "name": "spline-interactive",
+  "type": "3d",
+  "about": "Browser-based 3D design tool with visual editor, animation, and web export"
+ },
+ {
+  "name": "babylonjs-engine",
+  "type": "3d",
+  "about": "Comprehensive skill for Babylon.js 3D web rendering engine"
+ },
+ {
+  "name": "playcanvas-engine",
+  "type": "3d",
+  "about": "Lightweight WebGL/WebGPU game engine with entity-component architecture and visual editor integration"
+ },
+ {
+  "name": "pixijs-2d",
+  "type": "3d",
+  "about": "Fast, lightweight 2D rendering engine for creating interactive graphics, particle effects, and…"
+ },
+ {
+  "name": "aframe-webxr",
+  "type": "3d",
+  "about": "Declarative web framework for building browser-based 3D, VR, and AR experiences using HTML and…"
+ },
+ {
+  "name": "blender-web-pipeline",
+  "type": "3d",
+  "about": "Blender to web export workflows for 3D models and animations"
+ },
+ {
+  "name": "substance-3d-texturing",
+  "type": "3d",
+  "about": "Comprehensive skill for Adobe Substance 3D Painter texturing and material creation workflow"
+ },
+ {
+  "name": "threejs-animation",
+  "type": "3d",
+  "about": "Keyframe, skeletal and morph-target animation, procedural motion and clip blending, on WebGL or with…"
+ },
+ {
+  "name": "threejs-asset-pipeline",
+  "type": "3d",
+  "about": "Shrinking glTF assets for three.js with gltf-transform: inspect, validate and optimize commands, Draco…"
+ },
+ {
+  "name": "threejs-audio",
+  "type": "3d",
+  "about": "Sound in three.js: background music, positional 3D audio with falloff and direction, the browser autoplay…"
+ },
+ {
+  "name": "threejs-exporters",
+  "type": "3d",
+  "about": "Saving three.js content to files in the browser: glTF and GLB, STL for 3D printing, USDZ for iPhone AR…"
+ },
+ {
+  "name": "threejs-fundamentals",
+  "type": "3d",
+  "about": "Start here for any new 3D page, demo, game or visual in the browser, even a single index.html: the current…"
+ },
+ {
+  "name": "threejs-geometry",
+  "type": "3d",
+  "about": "Creating and shaping three.js geometry: built-in shapes, 3D text, vertex buffers and attributes, merging…"
+ },
+ {
+  "name": "threejs-interaction",
+  "type": "3d",
+  "about": "Picking with raycasting, camera controls, transform gizmos, drag, hover and box selection for three.js…"
+ },
+ {
+  "name": "threejs-labels",
+  "type": "3d",
+  "about": "Labels, tooltips and embedded HTML in three.js scenes: flat and 3D-transformed DOM overlays, canvas-text…"
+ },
+ {
+  "name": "threejs-lighting",
+  "type": "3d",
+  "about": "Light types and physical units, shadow maps, HDR environment lighting, light probes, and lighting…"
+ },
+ {
+  "name": "threejs-loaders",
+  "type": "3d",
+  "about": "Loading three.js assets: glTF with Draco, meshopt and KTX2 compression, other model formats, textures, HDR…"
+ },
+ {
+  "name": "threejs-materials",
+  "type": "3d",
+  "about": "Choosing and configuring three.js materials - unlit, diffuse, specular, PBR, toon, point and line…"
+ },
+ {
+  "name": "threejs-performance",
+  "type": "3d",
+  "about": "Measuring and optimizing three.js speed: render statistics, memory counters, fewer draw calls via merging…"
+ },
+ {
+  "name": "threejs-physics",
+  "type": "3d",
+  "about": "Physics for three.js with Rapier: rigid bodies, colliders from meshes and models, fixed-step loops with…"
+ },
+ {
+  "name": "threejs-postprocessing",
+  "type": "3d",
+  "about": "Three.js post-processing: composer pass chains, built-in renderer effects, and the WebGPU/TSL node pipeline"
+ },
+ {
+  "name": "threejs-react-three-fiber",
+  "type": "3d",
+  "about": "Building three.js scenes from React with React Three Fiber and drei: renderer setup, the scene graph as…"
+ },
+ {
+  "name": "threejs-shaders",
+  "type": "3d",
+  "about": "Custom GLSL vertex and fragment shaders: uniforms, varyings, shader chunks, extending built-in materials…"
+ },
+ {
+  "name": "threejs-textures",
+  "type": "3d",
+  "about": "Three.js textures: image loading, color spaces, UV channels and transforms, texture types from canvas to…"
+ },
+ {
+  "name": "threejs-webxr",
+  "type": "3d",
+  "about": "VR and AR in three.js with WebXR: session buttons, headset camera rigs, controllers and hands, pointing…"
+ },
+ {
+  "name": "meshy-3d",
+  "type": "3d",
+  "about": "Use when generating a Blender asset from a prompt or images with Meshy, or retexturing an existing model"
+ },
+ {
+  "name": "blender-director",
+  "type": "3d",
+  "about": "Use when starting any Blender asset task, planning a production pipeline, coordinating multiple…"
+ },
+ {
+  "name": "analog-found-footage-horror",
+  "type": "3d",
+  "about": "Analog, VHS, CRT, and found-footage horror aesthetics for Blender shots including camera imperfections and…"
+ },
+ {
+  "name": "animation",
+  "type": "3d",
+  "about": "Game-ready animation in Blender including walk/run/idle cycles, combat, mechanical animation, camera…"
+ },
+ {
+  "name": "anime-style",
+  "type": "3d",
+  "about": "Anime and cel-shaded art direction for Blender with hard color breaks, toon shaders, clean silhouettes…"
+ },
+ {
+  "name": "apocalypse-worlds",
+  "type": "3d",
+  "about": "Apocalyptic and dystopian world art direction for Blender including post-apocalyptic, zombie, alien…"
+ },
+ {
+  "name": "archviz",
+  "type": "3d",
+  "about": "Architectural visualization in Blender for interiors/exteriors with real-world scale, camera composition…"
+ },
+ {
+  "name": "asset-optimization",
+  "type": "3d",
+  "about": "Validates and optimizes Blender assets for polycount, topology, UV efficiency, material count, naming…"
+ },
+ {
+  "name": "biome-worlds",
+  "type": "3d",
+  "about": "Biome and setting art direction for Blender covering underwater, desert, arctic, jungle, underground, and…"
+ },
+ {
+  "name": "blender-modeler",
+  "type": "3d",
+  "about": "Core Blender modeling specialist for Edit Mode, modifiers, collections, precision modeling, and scene…"
+ },
+ {
+  "name": "body-horror-style",
+  "type": "3d",
+  "about": "Body horror art direction for Blender focusing on flesh wrongness, mutation, fusion, and visceral material…"
+ },
+ {
+  "name": "brutalist-mood",
+  "type": "3d",
+  "about": "Brutalist and concrete-monument mood direction for Blender architecture and scenes with raw concrete…"
+ },
+ {
+  "name": "camera-cinematography",
+  "type": "3d",
+  "about": "Cinematic camera work in Blender including framing, lenses, composition, camera animation, and shot…"
+ },
+ {
+  "name": "cartoon-style",
+  "type": "3d",
+  "about": "Cartoon art direction for Blender with squash-stretch readable shapes, bold colors, and graphic…"
+ },
+ {
+  "name": "character-archetypes",
+  "type": "3d",
+  "about": "Character archetype art direction for Blender covering fantasy races, horror creatures, roles (knight…"
+ },
+ {
+  "name": "character-artist",
+  "type": "3d",
+  "about": "AAA character modeling for human anatomy, stylization, facial topology, clothing, hair, and…"
+ },
+ {
+  "name": "chibi-style",
+  "type": "3d",
+  "about": "Chibi and SD proportion art direction for Blender characters with oversized heads, simplified anatomy, and…"
+ },
+ {
+  "name": "cloth-sim",
+  "type": "3d",
+  "about": "Garment blockout, cloth simulation, pin groups, and bake to shape keys or caches for characters and props…"
+ },
+ {
+  "name": "collision-proxy",
+  "type": "3d",
+  "about": "Collision proxy authoring for games including UCX/UHX naming, convex hulls, capsules, and simple collider…"
+ },
+ {
+  "name": "comic-book-style",
+  "type": "3d",
+  "about": "Comic book and graphic-novel art direction for Blender with ink-line emphasis, halftone cues, and…"
+ },
+ {
+  "name": "compositing",
+  "type": "3d",
+  "about": "Blender compositor workflows for beauty stacks, render passes, color grade, glare, and delivery outputs…"
+ },
+ {
+  "name": "cosmic-eldritch-horror",
+  "type": "3d",
+  "about": "Cosmic, eldritch, and Lovecraftian horror art direction for Blender with non-Euclidean cues, impossible…"
+ },
+ {
+  "name": "cozy-wholesome-mood",
+  "type": "3d",
+  "about": "Cozy, cute, wholesome, relaxing, and peaceful mood direction for Blender assets and scenes"
+ },
+ {
+  "name": "creature-artist",
+  "type": "3d",
+  "about": "AAA creature modeling for fantasy, aliens, monsters, and organic creature design with believable anatomy…"
+ },
+ {
+  "name": "dark-gritty-mood",
+  "type": "3d",
+  "about": "Dark, grim, gritty, rusty, abandoned, decayed, industrial, lonely, and melancholic mood direction for Blender"
+ },
+ {
+  "name": "dream-surreal-mood",
+  "type": "3d",
+  "about": "Dreamlike, surreal, mysterious, mystical, hopeful, and chaotic mood direction for Blender scenes"
+ },
+ {
+  "name": "dream-weirdcore-style",
+  "type": "3d",
+  "about": "Dreamcore, weirdcore, and traumacore-inspired art direction for Blender with nostalgic wrongness, liminal…"
+ },
+ {
+  "name": "environment-artist",
+  "type": "3d",
+  "about": "AAA environment art for modular kits, buildings, terrain, vegetation, architecture, and scene composition"
+ },
+ {
+  "name": "export-pipeline",
+  "type": "3d",
+  "about": "Production export from Blender to FBX, GLTF, OBJ, USD, and Alembic with scale, pivot, rotation, normals…"
+ },
+ {
+  "name": "fantasy-worlds",
+  "type": "3d",
+  "about": "Fantasy world-building art direction for Blender covering medieval, high fantasy, dark fantasy, and urban…"
+ },
+ {
+  "name": "folk-horror-style",
+  "type": "3d",
+  "about": "Folk horror art direction for Blender with rural ritual uncanny, pastoral daylight dread, and…"
+ },
+ {
+  "name": "frutiger-aero-style",
+  "type": "3d",
+  "about": "Frutiger Aero art direction for Blender with glossy skeuomorphism, aqua UI cues, nature-tech optimism, and…"
+ },
+ {
+  "name": "genre-action-combat",
+  "type": "3d",
+  "about": "Art direction for action, hack-and-slash, beat 'em up, and fighting-game readable combat spaces and prop…"
+ },
+ {
+  "name": "genre-card-party-idle",
+  "type": "3d",
+  "about": "Art direction for card games, deck builders, party games, idle/incremental, educational, and rhythm game…"
+ },
+ {
+  "name": "genre-metroidvania-roguelike",
+  "type": "3d",
+  "about": "Art direction for metroidvania, roguelike, and roguelite games in Blender with biome gates, room modules…"
+ },
+ {
+  "name": "genre-narrative-vn",
+  "type": "3d",
+  "about": "Art direction for visual novel, interactive movie, walking simulator, and story-driven presentation spaces…"
+ },
+ {
+  "name": "genre-open-world-sandbox",
+  "type": "3d",
+  "about": "Art direction for open world and sandbox games in Blender with biome landmarks, traversable scale, and…"
+ },
+ {
+  "name": "genre-puzzle-platformer",
+  "type": "3d",
+  "about": "Art direction for puzzle and platformer games in Blender with readable interactables, jump volumes, and…"
+ },
+ {
+  "name": "genre-racing-sports",
+  "type": "3d",
+  "about": "Art direction for racing and sports games in Blender with track landmarks, stadium kits, and high-speed…"
+ },
+ {
+  "name": "genre-rpg",
+  "type": "3d",
+  "about": "Art direction for RPG, JRPG, CRPG, ARPG, and MMORPG worlds in Blender including loot rarity reads and…"
+ },
+ {
+  "name": "genre-shooter",
+  "type": "3d",
+  "about": "Art direction for FPS, TPS, shooter, battle royale, and extraction-shooter maps and props in Blender with…"
+ },
+ {
+  "name": "genre-soulslike",
+  "type": "3d",
+  "about": "Art direction for soulslike games in Blender with monumental melancholy spaces, fog gates, bonfire…"
+ },
+ {
+  "name": "genre-stealth",
+  "type": "3d",
+  "about": "Art direction for stealth-game spaces in Blender with shadow volumes, patrol-friendly layouts, and…"
+ },
+ {
+  "name": "genre-strategy-sim",
+  "type": "3d",
+  "about": "Art direction for strategy, RTS, turn-based strategy, tower defense, MOBA, city builder, colony sim, and…"
+ },
+ {
+  "name": "genre-survival",
+  "type": "3d",
+  "about": "Art direction for survival and survival-horror gameplay spaces in Blender emphasizing resource props…"
+ },
+ {
+  "name": "geometry-nodes",
+  "type": "3d",
+  "about": "Blender Geometry Nodes for procedural modeling, scatter systems, vegetation, buildings, pipes, cables, and…"
+ },
+ {
+  "name": "godot-export",
+  "type": "3d",
+  "about": "Godot-specific Blender export favoring GLTF/GLB with correct scale, materials, animation clips, and…"
+ },
+ {
+  "name": "hair-groom",
+  "type": "3d",
+  "about": "Hair and fur grooming in Blender using curves, particle hair, geometry nodes, and game hair-card workflows"
+ },
+ {
+  "name": "hand-painted-style",
+  "type": "3d",
+  "about": "Hand-painted texture art direction for Blender with brushwork albedo, soft value transitions, and stylized…"
+ },
+ {
+  "name": "hard-surface",
+  "type": "3d",
+  "about": "AAA hard surface modeling for sci-fi, industrial, military, vehicles, weapons, robotics, and mechanical props"
+ },
+ {
+  "name": "hd-2d-style",
+  "type": "3d",
+  "about": "HD-2D art direction combining pixel characters/sprites with 3D environments, depth of field, and…"
+ },
+ {
+  "name": "historical-worlds",
+  "type": "3d",
+  "about": "Historical and period world art direction for Blender including Western, pirate, samurai/ninja, Viking…"
+ },
+ {
+  "name": "horror-style",
+  "type": "3d",
+  "about": "Psychological horror art direction for Blender assets inspired by Silent Hill, Resident Evil, Chilla's…"
+ },
+ {
+  "name": "indie-horror-aesthetics",
+  "type": "3d",
+  "about": "Indie horror aesthetic pack for Blender covering Silent Hill, Fear to Fathom, Puppet Combo, corporate…"
+ },
+ {
+  "name": "isometric-style",
+  "type": "3d",
+  "about": "Isometric and strategy-game art direction for Blender including diorama framing, true-iso camera setup…"
+ },
+ {
+  "name": "lighting",
+  "type": "3d",
+  "about": "Cinematic and game lighting in Blender including three-point lighting, HDRI, horror lighting, volumetrics…"
+ },
+ {
+  "name": "liminal-space-style",
+  "type": "3d",
+  "about": "Liminal space and Backrooms art direction for Blender with empty transitional architecture, wrong…"
+ },
+ {
+  "name": "lod-pipeline",
+  "type": "3d",
+  "about": "Dedicated LOD generation, naming, screen-size targets, and validation for game meshes in Blender via MCP"
+ },
+ {
+  "name": "lookdev",
+  "type": "3d",
+  "about": "Look development loop for Blender assets combining materials, lighting, camera, and screenshot comparison…"
+ },
+ {
+  "name": "lowpoly-style",
+  "type": "3d",
+  "about": "Low-poly art direction for Blender inspired by PS1/PS2, Lethal Company, Mouthwashing, and Fear to Fathom"
+ },
+ {
+  "name": "manga-style",
+  "type": "3d",
+  "about": "Manga-inspired art direction for Blender emphasizing monochrome value design, speed lines, screentone…"
+ },
+ {
+  "name": "mascot-puppet-horror",
+  "type": "3d",
+  "about": "Mascot and puppet horror art direction for Blender with cheerful brand characters made wrong, felt/foam…"
+ },
+ {
+  "name": "materials",
+  "type": "3d",
+  "about": "Blender PBR and stylized material creation for metal, wood, concrete, fabric, glass, dirt, rust, and…"
+ },
+ {
+  "name": "minimalist-style",
+  "type": "3d",
+  "about": "Minimalist and abstract-leaning art direction for Blender with reduced forms, limited palettes, and…"
+ },
+ {
+  "name": "neon-retrofuturism",
+  "type": "3d",
+  "about": "Neon, vaporwave, synthwave, and retrofuturistic mood/art direction for Blender with grid horizons, chrome…"
+ },
+ {
+  "name": "noir-style",
+  "type": "3d",
+  "about": "Noir art direction for Blender with high-contrast lighting, wet streets, silhouettes, and monochrome or…"
+ },
+ {
+  "name": "painterly-style",
+  "type": "3d",
+  "about": "Painterly art direction spanning watercolor and oil-painting looks for Blender using soft edges, pigment…"
+ },
+ {
+  "name": "physics-sim",
+  "type": "3d",
+  "about": "Rigid body, soft body, and destruction setups in Blender including constraints, cell fracture debris, and…"
+ },
+ {
+  "name": "pixel-art-style",
+  "type": "3d",
+  "about": "Pixel-art and texel-constrained art direction for Blender assets destined for pixel rendering, low-res…"
+ },
+ {
+  "name": "procedural-modeling",
+  "type": "3d",
+  "about": "Procedural asset creation for rocks, buildings, vegetation, roads, terrain, pipes, cables, and sci-fi…"
+ },
+ {
+  "name": "prop-artist",
+  "type": "3d",
+  "about": "Everyday and hero prop modeling for furniture, tools, household objects, kitbash parts, and readable game…"
+ },
+ {
+  "name": "psx-horror-style",
+  "type": "3d",
+  "about": "PS1/PSX-era horror art direction combining low-poly affine textures, limited color depth, fog, and…"
+ },
+ {
+  "name": "qa-review",
+  "type": "3d",
+  "about": "Production QA gate for Blender assets using viewport screenshots, validation checklists, naming audits…"
+ },
+ {
+  "name": "realistic-style",
+  "type": "3d",
+  "about": "Photorealistic AAA art direction for Blender including photogrammetry cleanup, real-world scale, high-poly…"
+ },
+ {
+  "name": "rendering",
+  "type": "3d",
+  "about": "Blender rendering with Cycles and Eevee including sampling, denoising, camera setup, render passes, color…"
+ },
+ {
+  "name": "retopology",
+  "type": "3d",
+  "about": "Production retopology for animation-ready, low-poly, quad-dominant meshes with proper edge loops and…"
+ },
+ {
+  "name": "retro-16bit-style",
+  "type": "3d",
+  "about": "Retro 16-bit art direction for Blender-assisted SNES/Genesis-era color richness, dither cues, and…"
+ },
+ {
+  "name": "retro-8bit-style",
+  "type": "3d",
+  "about": "Retro 8-bit art direction for Blender-assisted pixel/low-res aesthetics inspired by NES-era constraints"
+ },
+ {
+  "name": "rigging",
+  "type": "3d",
+  "about": "Production rigging in Blender with armatures, IK/FK, constraints, weight painting, mechanical rigs, facial…"
+ },
+ {
+  "name": "scene-assembly",
+  "type": "3d",
+  "about": "Large scene layout in Blender with collections, linking, overrides, streaming-friendly organization, and…"
+ },
+ {
+  "name": "sci-fi-punk-worlds",
+  "type": "3d",
+  "about": "Sci-fi and punk world art direction for Blender including hard sci-fi, space, cyberpunk, steampunk…"
+ },
+ {
+  "name": "sculpting",
+  "type": "3d",
+  "about": "Blender sculpting for organic and hard surface detail using Dyntopo, multiresolution, brushes, alpha…"
+ },
+ {
+  "name": "set-dressing",
+  "type": "3d",
+  "about": "Set dressing and environmental storytelling placement for interiors and exteriors using prop density…"
+ },
+ {
+  "name": "stop-motion-craft-style",
+  "type": "3d",
+  "about": "Stop-motion and craft aesthetics for Blender including claymation, paper craft, and handmade…"
+ },
+ {
+  "name": "stylized-style",
+  "type": "3d",
+  "about": "Stylized art direction for Blender with shape language, exaggeration, color harmony, NPR rendering, and…"
+ },
+ {
+  "name": "texture-workflow",
+  "type": "3d",
+  "about": "Production texture workflow for atlases, baking AO/curvature/normal/roughness maps, decals, and texture…"
+ },
+ {
+  "name": "unity-export",
+  "type": "3d",
+  "about": "Unity-specific Blender export for scale, axis, materials, humanoid/generic rigs, LODs, and collision…"
+ },
+ {
+  "name": "unreal-export",
+  "type": "3d",
+  "about": "Unreal Engine-specific Blender export for FBX scale, LODs, UCX collision, sockets, materials, and skeletal…"
+ },
+ {
+  "name": "uv-workflow",
+  "type": "3d",
+  "about": "Production UV unwrapping for seam placement, UV packing, texel density, UDIM, lightmap UVs, and modular UV…"
+ },
+ {
+  "name": "vector-style",
+  "type": "3d",
+  "about": "Vector-clean art direction for Blender with flat fills, sharp silhouettes, and UI-like graphic clarity"
+ },
+ {
+  "name": "vegetation-artist",
+  "type": "3d",
+  "about": "Vegetation and foliage authoring for Blender including trees, plants, grass cards, canopy LODs, and…"
+ },
+ {
+  "name": "vehicle-artist",
+  "type": "3d",
+  "about": "Dedicated vehicle modeling for cars, trucks, aircraft, ships, boats, mechs, and transit assets with…"
+ },
+ {
+  "name": "vfx-fx",
+  "type": "3d",
+  "about": "Cinematic and game VFX in Blender including smoke, fire, particles, trails, and Geometry Nodes FX setups…"
+ },
+ {
+  "name": "visual-console-eras",
+  "type": "3d",
+  "about": "Visual era art direction for Blender covering PS1–PS5 stylistic cues, retro arcade, DOS, CRT, VHS, and…"
+ },
+ {
+  "name": "voxel-style",
+  "type": "3d",
+  "about": "Voxel and Minecraft-adjacent art direction for Blender with block grid modeling, limited palettes, and…"
+ },
+ {
+  "name": "frontend-slides",
+  "type": "slides",
+  "about": "Create stunning, animation-rich HTML presentations from scratch or by converting PowerPoint files"
+ },
+ {
+  "name": "slides",
+  "type": "slides",
+  "about": "Create strategic HTML presentations with Chart.js, design tokens, responsive layouts, copywriting…"
+ },
+ {
+  "name": "diagram-design",
+  "type": "slides",
+  "about": "Create branded architecture, architecture delta, IT current-state, flowchart, sequence, state machine…"
+ },
+ {
+  "name": "stack-diagram",
+  "type": "slides",
+  "about": "Create cloud-architecture-style diagrams of tech stacks, system architectures, infra layouts, and service…"
+ },
+ {
+  "name": "generate-diagram",
+  "type": "slides",
+  "about": "Generate a publication-style methodology diagram from text with PaperBanana"
+ },
+ {
+  "name": "figure-studio",
+  "type": "slides",
+  "about": "Draw figures in code: interactive HTML and publication-ready SVG, PDF or PNG"
+ },
+ {
+  "name": "beautiful-article",
+  "type": "slides",
+  "about": "Turn a URL, PDF, Word file or notes into a designed article page that opens offline"
+ },
+ {
+  "name": "web-video-presentation",
+  "type": "slides",
+  "about": "Turn an article or script into a click-through 16:9 web presentation that looks like a video"
+ },
+ {
+  "name": "conceptcraft",
+  "type": "slides",
+  "about": "Build a conceptcraft: a scroll-driven zoom-canvas explainer that teaches ONE concept on a single engraved…"
+ }
+]

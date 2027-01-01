@@ -1,0 +1,1330 @@
+[
+ {
+  "name": "impeccable",
+  "repo": "pbakaus/impeccable",
+  "path": "plugin/skills/impeccable",
+  "licence": "Apache-2.0"
+ },
+ {
+  "name": "unslop",
+  "repo": "heydamir/unslop",
+  "path": "skills/unslop",
+  "licence": "CC-BY-4.0"
+ },
+ {
+  "name": "ui-ux-pro-max",
+  "repo": "nextlevelbuilder/ui-ux-pro-max-skill",
+  "path": ".claude/skills/ui-ux-pro-max",
+  "licence": "MIT"
+ },
+ {
+  "name": "design-taste-frontend",
+  "repo": "Leonxlnx/taste-skill",
+  "path": "skills/taste-skill",
+  "licence": "MIT"
+ },
+ {
+  "name": "frontend-design",
+  "repo": "anthropics/skills",
+  "path": "skills/frontend-design",
+  "licence": "Apache-2.0"
+ },
+ {
+  "name": "hallmark",
+  "repo": "Nutlope/hallmark",
+  "path": "skills/hallmark",
+  "licence": "MIT"
+ },
+ {
+  "name": "web-design-guidelines",
+  "repo": "vercel-labs/agent-skills",
+  "path": "skills/web-design-guidelines",
+  "licence": "no licence file",
+  "linkOnly": "the repository has no licence file"
+ },
+ {
+  "name": "web-design-engineer",
+  "repo": "ConardLi/garden-skills",
+  "path": "skills/web-design-engineer",
+  "licence": "MIT"
+ },
+ {
+  "name": "unslop-ui",
+  "repo": "felipebasurto/unslop-ui",
+  "path": "skills/unslop-ui",
+  "licence": "MIT"
+ },
+ {
+  "name": "redesign-existing-projects",
+  "repo": "Leonxlnx/taste-skill",
+  "path": "skills/redesign-skill",
+  "licence": "MIT",
+  "commit": "b9ca2fd8047f4c72d7da90ebc1c1203e57c72cd2"
+ },
+ {
+  "name": "high-end-visual-design",
+  "repo": "Leonxlnx/taste-skill",
+  "path": "skills/soft-skill",
+  "licence": "MIT",
+  "commit": "b9ca2fd8047f4c72d7da90ebc1c1203e57c72cd2"
+ },
+ {
+  "name": "minimalist-ui",
+  "repo": "Leonxlnx/taste-skill",
+  "path": "skills/minimalist-skill",
+  "licence": "MIT",
+  "commit": "b9ca2fd8047f4c72d7da90ebc1c1203e57c72cd2"
+ },
+ {
+  "name": "industrial-brutalist-ui",
+  "repo": "Leonxlnx/taste-skill",
+  "path": "skills/brutalist-skill",
+  "licence": "MIT",
+  "commit": "b9ca2fd8047f4c72d7da90ebc1c1203e57c72cd2"
+ },
+ {
+  "name": "gpt-taste",
+  "repo": "Leonxlnx/taste-skill",
+  "path": "skills/gpt-tasteskill",
+  "licence": "MIT",
+  "commit": "b9ca2fd8047f4c72d7da90ebc1c1203e57c72cd2"
+ },
+ {
+  "name": "stitch-design-taste",
+  "repo": "Leonxlnx/taste-skill",
+  "path": "skills/stitch-skill",
+  "licence": "MIT",
+  "commit": "b9ca2fd8047f4c72d7da90ebc1c1203e57c72cd2"
+ },
+ {
+  "name": "image-to-code",
+  "repo": "Leonxlnx/taste-skill",
+  "path": "skills/image-to-code-skill",
+  "licence": "MIT",
+  "commit": "b9ca2fd8047f4c72d7da90ebc1c1203e57c72cd2"
+ },
+ {
+  "name": "imagegen-frontend-web",
+  "repo": "Leonxlnx/taste-skill",
+  "path": "skills/imagegen-frontend-web",
+  "licence": "MIT",
+  "commit": "b9ca2fd8047f4c72d7da90ebc1c1203e57c72cd2"
+ },
+ {
+  "name": "imagegen-frontend-mobile",
+  "repo": "Leonxlnx/taste-skill",
+  "path": "skills/imagegen-frontend-mobile",
+  "licence": "MIT",
+  "commit": "b9ca2fd8047f4c72d7da90ebc1c1203e57c72cd2"
+ },
+ {
+  "name": "ui-styling",
+  "repo": "nextlevelbuilder/ui-ux-pro-max-skill",
+  "path": "cli/assets/skills/ui-styling",
+  "licence": "MIT"
+ },
+ {
+  "name": "design-system",
+  "repo": "nextlevelbuilder/ui-ux-pro-max-skill",
+  "path": "cli/assets/skills/design-system",
+  "licence": "MIT"
+ },
+ {
+  "name": "astryx",
+  "repo": "meta/astryx",
+  "path": "plugins/astryx/skills/astryx",
+  "licence": "MIT"
+ },
+ {
+  "name": "material-expressive-skill",
+  "repo": "asimawdah/material-expressive-skill",
+  "path": "",
+  "licence": "MIT"
+ },
+ {
+  "name": "apple-design",
+  "repo": "emilkowalski/skills",
+  "path": "skills/apple-design",
+  "licence": "MIT"
+ },
+ {
+  "name": "emil-design-eng",
+  "repo": "emilkowalski/skills",
+  "path": "skills/emil-design-eng",
+  "licence": "MIT"
+ },
+ {
+  "name": "modern-web-design",
+  "repo": "freshtechbro/claudedesignskills",
+  "path": "plugins/bundles/meta-skills/skills/modern-web-design",
+  "licence": "MIT"
+ },
+ {
+  "name": "learn-taste",
+  "repo": "emilkowalski/skills",
+  "path": "skills/learn-taste",
+  "licence": "MIT"
+ },
+ {
+  "name": "ui-research",
+  "repo": "emilkowalski/skills",
+  "path": "skills/ui-research",
+  "licence": "MIT"
+ },
+ {
+  "name": "prototype",
+  "repo": "emilkowalski/skills",
+  "path": "skills/prototype",
+  "licence": "MIT"
+ },
+ {
+  "name": "break-ui",
+  "repo": "emilkowalski/skills",
+  "path": "skills/break-ui",
+  "licence": "MIT"
+ },
+ {
+  "name": "fix-layout-shift",
+  "repo": "emilkowalski/skills",
+  "path": "skills/fix-layout-shift",
+  "licence": "MIT"
+ },
+ {
+  "name": "mobile-native",
+  "repo": "emilkowalski/skills",
+  "path": "skills/mobile-native",
+  "licence": "MIT"
+ },
+ {
+  "name": "write-swift",
+  "repo": "emilkowalski/skills",
+  "path": "skills/write-swift",
+  "licence": "MIT"
+ },
+ {
+  "name": "pick-ui-library",
+  "repo": "emilkowalski/skills",
+  "path": "skills/pick-ui-library",
+  "licence": "MIT"
+ },
+ {
+  "name": "ask-emil",
+  "repo": "emilkowalski/skills",
+  "path": "skills/ask-emil",
+  "licence": "MIT"
+ },
+ {
+  "name": "ask-sonner",
+  "repo": "emilkowalski/skills",
+  "path": "skills/ask-sonner",
+  "licence": "MIT"
+ },
+ {
+  "name": "dimensional-drawing",
+  "repo": "enesozturk/dimensional-drawing",
+  "path": "skills/dimensional-drawing",
+  "licence": "MIT"
+ },
+ {
+  "name": "animated-component-libraries",
+  "repo": "freshtechbro/claudedesignskills",
+  "path": "plugins/bundles/animation-components/skills/animated-component-libraries",
+  "licence": "MIT"
+ },
+ {
+  "name": "design",
+  "repo": "nextlevelbuilder/ui-ux-pro-max-skill",
+  "path": "cli/assets/skills/design",
+  "licence": "MIT"
+ },
+ {
+  "name": "brand",
+  "repo": "nextlevelbuilder/ui-ux-pro-max-skill",
+  "path": "cli/assets/skills/brand",
+  "licence": "MIT"
+ },
+ {
+  "name": "brandkit",
+  "repo": "Leonxlnx/taste-skill",
+  "path": "skills/brandkit",
+  "licence": "MIT",
+  "commit": "b9ca2fd8047f4c72d7da90ebc1c1203e57c72cd2"
+ },
+ {
+  "name": "logo-design",
+  "repo": "kaankiziltug/logo-design-skill",
+  "path": "skills/logo-design",
+  "licence": "MIT"
+ },
+ {
+  "name": "banner-design",
+  "repo": "nextlevelbuilder/ui-ux-pro-max-skill",
+  "path": "cli/assets/skills/banner-design",
+  "licence": "MIT"
+ },
+ {
+  "name": "kubai-icons",
+  "repo": "kubai087/kubai-icons",
+  "path": "",
+  "licence": "Kubai Icons License",
+  "linkOnly": "its licence allows only complete, unmodified copies"
+ },
+ {
+  "name": "gpt-image-2",
+  "repo": "ConardLi/garden-skills",
+  "path": "skills/gpt-image-2",
+  "licence": "MIT"
+ },
+ {
+  "name": "pixelfx",
+  "repo": "patch-gg/pixelfx",
+  "path": "skills/pixelfx",
+  "licence": "MIT"
+ },
+ {
+  "name": "improve-animations",
+  "repo": "emilkowalski/skills",
+  "path": "skills/improve-animations",
+  "licence": "MIT"
+ },
+ {
+  "name": "animation-vocabulary",
+  "repo": "emilkowalski/skills",
+  "path": "skills/animation-vocabulary",
+  "licence": "MIT"
+ },
+ {
+  "name": "choreograph",
+  "repo": "emilkowalski/skills",
+  "path": "skills/choreograph",
+  "licence": "MIT"
+ },
+ {
+  "name": "gestures",
+  "repo": "emilkowalski/skills",
+  "path": "skills/gestures",
+  "licence": "MIT"
+ },
+ {
+  "name": "animate-expo",
+  "repo": "emilkowalski/skills",
+  "path": "skills/animate-expo",
+  "licence": "MIT"
+ },
+ {
+  "name": "transitions-dev",
+  "repo": "Jakubantalik/transitions.dev",
+  "path": "skills/transitions-dev",
+  "licence": "Transitions.dev License",
+  "linkOnly": "its licence does not allow publishing the collection again"
+ },
+ {
+  "name": "transitions-polish",
+  "repo": "Jakubantalik/transitions.dev",
+  "path": "skills/transitions-polish",
+  "licence": "Transitions.dev License",
+  "linkOnly": "its licence does not allow publishing the collection again"
+ },
+ {
+  "name": "transitions-ds",
+  "repo": "Jakubantalik/transitions.dev",
+  "path": "skills/transitions-ds",
+  "licence": "Transitions.dev License",
+  "linkOnly": "its licence does not allow publishing the collection again"
+ },
+ {
+  "name": "transitions-ui-generation",
+  "repo": "Jakubantalik/transitions.dev",
+  "path": "skills/transitions-ui-generation",
+  "licence": "Transitions.dev License",
+  "linkOnly": "its licence does not allow publishing the collection again"
+ },
+ {
+  "name": "gsap-core",
+  "repo": "greensock/gsap-skills",
+  "path": "skills/gsap-core",
+  "licence": "MIT"
+ },
+ {
+  "name": "gsap-timeline",
+  "repo": "greensock/gsap-skills",
+  "path": "skills/gsap-timeline",
+  "licence": "MIT"
+ },
+ {
+  "name": "gsap-scrolltrigger",
+  "repo": "greensock/gsap-skills",
+  "path": "skills/gsap-scrolltrigger",
+  "licence": "MIT"
+ },
+ {
+  "name": "freshtechbro-gsap-scrolltrigger",
+  "repo": "freshtechbro/claudedesignskills",
+  "path": "plugins/bundles/core-3d-animation/skills/gsap-scrolltrigger",
+  "licence": "MIT"
+ },
+ {
+  "name": "gsap-react",
+  "repo": "greensock/gsap-skills",
+  "path": "skills/gsap-react",
+  "licence": "MIT"
+ },
+ {
+  "name": "gsap-plugins",
+  "repo": "greensock/gsap-skills",
+  "path": "skills/gsap-plugins",
+  "licence": "MIT"
+ },
+ {
+  "name": "gsap-utils",
+  "repo": "greensock/gsap-skills",
+  "path": "skills/gsap-utils",
+  "licence": "MIT"
+ },
+ {
+  "name": "gsap-frameworks",
+  "repo": "greensock/gsap-skills",
+  "path": "skills/gsap-frameworks",
+  "licence": "MIT"
+ },
+ {
+  "name": "gsap-performance",
+  "repo": "greensock/gsap-skills",
+  "path": "skills/gsap-performance",
+  "licence": "MIT"
+ },
+ {
+  "name": "motion-framer",
+  "repo": "freshtechbro/claudedesignskills",
+  "path": "plugins/individual/motion-framer/skills/motion-framer",
+  "licence": "MIT"
+ },
+ {
+  "name": "animejs",
+  "repo": "freshtechbro/claudedesignskills",
+  "path": "plugins/individual/animejs/skills/animejs",
+  "licence": "MIT"
+ },
+ {
+  "name": "react-spring-physics",
+  "repo": "freshtechbro/claudedesignskills",
+  "path": "plugins/bundles/animation-components/skills/react-spring-physics",
+  "licence": "MIT"
+ },
+ {
+  "name": "lottie-animations",
+  "repo": "freshtechbro/claudedesignskills",
+  "path": "plugins/bundles/animation-components/skills/lottie-animations",
+  "licence": "MIT"
+ },
+ {
+  "name": "rive",
+  "repo": "bowtiedswan/rive-skills",
+  "path": "",
+  "licence": "none given",
+  "linkOnly": "the repository has no licence, so nobody may copy it"
+ },
+ {
+  "name": "rive-interactive",
+  "repo": "freshtechbro/claudedesignskills",
+  "path": "plugins/bundles/authoring-motion/skills/rive-interactive",
+  "licence": "MIT"
+ },
+ {
+  "name": "wiggle",
+  "repo": "tanmayjain-bit/wiggle-claude-skill",
+  "path": "",
+  "licence": "Apache-2.0"
+ },
+ {
+  "name": "line-art-animation",
+  "repo": "JDhruv14/line-art-animation",
+  "path": "skills/line-art-animation",
+  "licence": "MIT"
+ },
+ {
+  "name": "scroll-reveal-libraries",
+  "repo": "freshtechbro/claudedesignskills",
+  "path": "plugins/bundles/animation-components/skills/scroll-reveal-libraries",
+  "licence": "MIT"
+ },
+ {
+  "name": "locomotive-scroll",
+  "repo": "freshtechbro/claudedesignskills",
+  "path": "plugins/bundles/extended-3d-scroll/skills/locomotive-scroll",
+  "licence": "MIT"
+ },
+ {
+  "name": "barba-js",
+  "repo": "freshtechbro/claudedesignskills",
+  "path": "plugins/individual/barba-js/skills/barba-js",
+  "licence": "MIT"
+ },
+ {
+  "name": "motion-showreel",
+  "repo": "ConardLi/garden-skills",
+  "path": "skills/motion-showreel",
+  "licence": "MIT"
+ },
+ {
+  "name": "motion-broll",
+  "repo": "Barty-Bart/motion-graphics",
+  "path": "skills/motion-broll",
+  "licence": "MIT"
+ },
+ {
+  "name": "explainer-default",
+  "repo": "Barty-Bart/motion-graphics",
+  "path": "skills/explainer-default",
+  "licence": "MIT"
+ },
+ {
+  "name": "explainer-engaging",
+  "repo": "Barty-Bart/motion-graphics",
+  "path": "skills/explainer-engaging",
+  "licence": "MIT"
+ },
+ {
+  "name": "explainer-high-energy",
+  "repo": "Barty-Bart/motion-graphics",
+  "path": "skills/explainer-high-energy",
+  "licence": "MIT"
+ },
+ {
+  "name": "object-separation",
+  "repo": "Barty-Bart/motion-graphics",
+  "path": "skills/object-separation",
+  "licence": "MIT"
+ },
+ {
+  "name": "dimensional-drawing-motion",
+  "repo": "enesozturk/dimensional-drawing",
+  "path": "skills/dimensional-drawing-motion",
+  "licence": "MIT"
+ },
+ {
+  "name": "anatomy",
+  "repo": "Nyxera0x/anatomy",
+  "path": "",
+  "licence": "MIT"
+ },
+ {
+  "name": "teardown",
+  "repo": "elvarofficial/teardown",
+  "path": "",
+  "licence": "MIT"
+ },
+ {
+  "name": "lightweight-3d-effects",
+  "repo": "freshtechbro/claudedesignskills",
+  "path": "plugins/bundles/extended-3d-scroll/skills/lightweight-3d-effects",
+  "licence": "MIT"
+ },
+ {
+  "name": "threejs-webgl",
+  "repo": "freshtechbro/claudedesignskills",
+  "path": "plugins/individual/threejs-webgl/skills/threejs-webgl",
+  "licence": "MIT"
+ },
+ {
+  "name": "react-three-fiber",
+  "repo": "freshtechbro/claudedesignskills",
+  "path": "plugins/bundles/core-3d-animation/skills/react-three-fiber",
+  "licence": "MIT"
+ },
+ {
+  "name": "web3d-integration-patterns",
+  "repo": "freshtechbro/claudedesignskills",
+  "path": "plugins/bundles/meta-skills/skills/web3d-integration-patterns",
+  "licence": "MIT"
+ },
+ {
+  "name": "spline-interactive",
+  "repo": "freshtechbro/claudedesignskills",
+  "path": "plugins/bundles/authoring-motion/skills/spline-interactive",
+  "licence": "MIT"
+ },
+ {
+  "name": "babylonjs-engine",
+  "repo": "freshtechbro/claudedesignskills",
+  "path": "plugins/bundles/core-3d-animation/skills/babylonjs-engine",
+  "licence": "MIT"
+ },
+ {
+  "name": "playcanvas-engine",
+  "repo": "freshtechbro/claudedesignskills",
+  "path": "plugins/bundles/extended-3d-scroll/skills/playcanvas-engine",
+  "licence": "MIT"
+ },
+ {
+  "name": "pixijs-2d",
+  "repo": "freshtechbro/claudedesignskills",
+  "path": "plugins/individual/pixijs-2d/skills/pixijs-2d",
+  "licence": "MIT"
+ },
+ {
+  "name": "aframe-webxr",
+  "repo": "freshtechbro/claudedesignskills",
+  "path": "plugins/individual/aframe-webxr/skills/aframe-webxr",
+  "licence": "MIT"
+ },
+ {
+  "name": "blender-web-pipeline",
+  "repo": "freshtechbro/claudedesignskills",
+  "path": "plugins/bundles/authoring-motion/skills/blender-web-pipeline",
+  "licence": "MIT"
+ },
+ {
+  "name": "substance-3d-texturing",
+  "repo": "freshtechbro/claudedesignskills",
+  "path": "plugins/bundles/authoring-motion/skills/substance-3d-texturing",
+  "licence": "MIT"
+ },
+ {
+  "name": "threejs-animation",
+  "repo": "CloudAI-X/threejs-skills",
+  "path": "skills/threejs-animation",
+  "licence": "MIT"
+ },
+ {
+  "name": "threejs-asset-pipeline",
+  "repo": "CloudAI-X/threejs-skills",
+  "path": "skills/threejs-asset-pipeline",
+  "licence": "MIT"
+ },
+ {
+  "name": "threejs-audio",
+  "repo": "CloudAI-X/threejs-skills",
+  "path": "skills/threejs-audio",
+  "licence": "MIT"
+ },
+ {
+  "name": "threejs-exporters",
+  "repo": "CloudAI-X/threejs-skills",
+  "path": "skills/threejs-exporters",
+  "licence": "MIT"
+ },
+ {
+  "name": "threejs-fundamentals",
+  "repo": "CloudAI-X/threejs-skills",
+  "path": "skills/threejs-fundamentals",
+  "licence": "MIT"
+ },
+ {
+  "name": "threejs-geometry",
+  "repo": "CloudAI-X/threejs-skills",
+  "path": "skills/threejs-geometry",
+  "licence": "MIT"
+ },
+ {
+  "name": "threejs-interaction",
+  "repo": "CloudAI-X/threejs-skills",
+  "path": "skills/threejs-interaction",
+  "licence": "MIT"
+ },
+ {
+  "name": "threejs-labels",
+  "repo": "CloudAI-X/threejs-skills",
+  "path": "skills/threejs-labels",
+  "licence": "MIT"
+ },
+ {
+  "name": "threejs-lighting",
+  "repo": "CloudAI-X/threejs-skills",
+  "path": "skills/threejs-lighting",
+  "licence": "MIT"
+ },
+ {
+  "name": "threejs-loaders",
+  "repo": "CloudAI-X/threejs-skills",
+  "path": "skills/threejs-loaders",
+  "licence": "MIT"
+ },
+ {
+  "name": "threejs-materials",
+  "repo": "CloudAI-X/threejs-skills",
+  "path": "skills/threejs-materials",
+  "licence": "MIT"
+ },
+ {
+  "name": "threejs-performance",
+  "repo": "CloudAI-X/threejs-skills",
+  "path": "skills/threejs-performance",
+  "licence": "MIT"
+ },
+ {
+  "name": "threejs-physics",
+  "repo": "CloudAI-X/threejs-skills",
+  "path": "skills/threejs-physics",
+  "licence": "MIT"
+ },
+ {
+  "name": "threejs-postprocessing",
+  "repo": "CloudAI-X/threejs-skills",
+  "path": "skills/threejs-postprocessing",
+  "licence": "MIT"
+ },
+ {
+  "name": "threejs-react-three-fiber",
+  "repo": "CloudAI-X/threejs-skills",
+  "path": "skills/threejs-react-three-fiber",
+  "licence": "MIT"
+ },
+ {
+  "name": "threejs-shaders",
+  "repo": "CloudAI-X/threejs-skills",
+  "path": "skills/threejs-shaders",
+  "licence": "MIT"
+ },
+ {
+  "name": "threejs-textures",
+  "repo": "CloudAI-X/threejs-skills",
+  "path": "skills/threejs-textures",
+  "licence": "MIT"
+ },
+ {
+  "name": "threejs-webxr",
+  "repo": "CloudAI-X/threejs-skills",
+  "path": "skills/threejs-webxr",
+  "licence": "MIT"
+ },
+ {
+  "name": "meshy-3d",
+  "repo": "arjun988/blender-skills",
+  "path": ".claude/skills/meshy-3d",
+  "licence": "MIT"
+ },
+ {
+  "name": "blender-director",
+  "repo": "arjun988/blender-skills",
+  "path": ".claude/skills/blender-director",
+  "licence": "MIT"
+ },
+ {
+  "name": "analog-found-footage-horror",
+  "repo": "arjun988/blender-skills",
+  "path": ".claude/skills/analog-found-footage-horror",
+  "licence": "MIT"
+ },
+ {
+  "name": "animation",
+  "repo": "arjun988/blender-skills",
+  "path": ".claude/skills/animation",
+  "licence": "MIT"
+ },
+ {
+  "name": "anime-style",
+  "repo": "arjun988/blender-skills",
+  "path": ".claude/skills/anime-style",
+  "licence": "MIT"
+ },
+ {
+  "name": "apocalypse-worlds",
+  "repo": "arjun988/blender-skills",
+  "path": ".claude/skills/apocalypse-worlds",
+  "licence": "MIT"
+ },
+ {
+  "name": "archviz",
+  "repo": "arjun988/blender-skills",
+  "path": ".claude/skills/archviz",
+  "licence": "MIT"
+ },
+ {
+  "name": "asset-optimization",
+  "repo": "arjun988/blender-skills",
+  "path": ".claude/skills/asset-optimization",
+  "licence": "MIT"
+ },
+ {
+  "name": "biome-worlds",
+  "repo": "arjun988/blender-skills",
+  "path": ".claude/skills/biome-worlds",
+  "licence": "MIT"
+ },
+ {
+  "name": "blender-modeler",
+  "repo": "arjun988/blender-skills",
+  "path": ".claude/skills/blender-modeler",
+  "licence": "MIT"
+ },
+ {
+  "name": "body-horror-style",
+  "repo": "arjun988/blender-skills",
+  "path": ".claude/skills/body-horror-style",
+  "licence": "MIT"
+ },
+ {
+  "name": "brutalist-mood",
+  "repo": "arjun988/blender-skills",
+  "path": ".claude/skills/brutalist-mood",
+  "licence": "MIT"
+ },
+ {
+  "name": "camera-cinematography",
+  "repo": "arjun988/blender-skills",
+  "path": ".claude/skills/camera-cinematography",
+  "licence": "MIT"
+ },
+ {
+  "name": "cartoon-style",
+  "repo": "arjun988/blender-skills",
+  "path": ".claude/skills/cartoon-style",
+  "licence": "MIT"
+ },
+ {
+  "name": "character-archetypes",
+  "repo": "arjun988/blender-skills",
+  "path": ".claude/skills/character-archetypes",
+  "licence": "MIT"
+ },
+ {
+  "name": "character-artist",
+  "repo": "arjun988/blender-skills",
+  "path": ".claude/skills/character-artist",
+  "licence": "MIT"
+ },
+ {
+  "name": "chibi-style",
+  "repo": "arjun988/blender-skills",
+  "path": ".claude/skills/chibi-style",
+  "licence": "MIT"
+ },
+ {
+  "name": "cloth-sim",
+  "repo": "arjun988/blender-skills",
+  "path": ".claude/skills/cloth-sim",
+  "licence": "MIT"
+ },
+ {
+  "name": "collision-proxy",
+  "repo": "arjun988/blender-skills",
+  "path": ".claude/skills/collision-proxy",
+  "licence": "MIT"
+ },
+ {
+  "name": "comic-book-style",
+  "repo": "arjun988/blender-skills",
+  "path": ".claude/skills/comic-book-style",
+  "licence": "MIT"
+ },
+ {
+  "name": "compositing",
+  "repo": "arjun988/blender-skills",
+  "path": ".claude/skills/compositing",
+  "licence": "MIT"
+ },
+ {
+  "name": "cosmic-eldritch-horror",
+  "repo": "arjun988/blender-skills",
+  "path": ".claude/skills/cosmic-eldritch-horror",
+  "licence": "MIT"
+ },
+ {
+  "name": "cozy-wholesome-mood",
+  "repo": "arjun988/blender-skills",
+  "path": ".claude/skills/cozy-wholesome-mood",
+  "licence": "MIT"
+ },
+ {
+  "name": "creature-artist",
+  "repo": "arjun988/blender-skills",
+  "path": ".claude/skills/creature-artist",
+  "licence": "MIT"
+ },
+ {
+  "name": "dark-gritty-mood",
+  "repo": "arjun988/blender-skills",
+  "path": ".claude/skills/dark-gritty-mood",
+  "licence": "MIT"
+ },
+ {
+  "name": "dream-surreal-mood",
+  "repo": "arjun988/blender-skills",
+  "path": ".claude/skills/dream-surreal-mood",
+  "licence": "MIT"
+ },
+ {
+  "name": "dream-weirdcore-style",
+  "repo": "arjun988/blender-skills",
+  "path": ".claude/skills/dream-weirdcore-style",
+  "licence": "MIT"
+ },
+ {
+  "name": "environment-artist",
+  "repo": "arjun988/blender-skills",
+  "path": ".claude/skills/environment-artist",
+  "licence": "MIT"
+ },
+ {
+  "name": "export-pipeline",
+  "repo": "arjun988/blender-skills",
+  "path": ".claude/skills/export-pipeline",
+  "licence": "MIT"
+ },
+ {
+  "name": "fantasy-worlds",
+  "repo": "arjun988/blender-skills",
+  "path": ".claude/skills/fantasy-worlds",
+  "licence": "MIT"
+ },
+ {
+  "name": "folk-horror-style",
+  "repo": "arjun988/blender-skills",
+  "path": ".claude/skills/folk-horror-style",
+  "licence": "MIT"
+ },
+ {
+  "name": "frutiger-aero-style",
+  "repo": "arjun988/blender-skills",
+  "path": ".claude/skills/frutiger-aero-style",
+  "licence": "MIT"
+ },
+ {
+  "name": "genre-action-combat",
+  "repo": "arjun988/blender-skills",
+  "path": ".claude/skills/genre-action-combat",
+  "licence": "MIT"
+ },
+ {
+  "name": "genre-card-party-idle",
+  "repo": "arjun988/blender-skills",
+  "path": ".claude/skills/genre-card-party-idle",
+  "licence": "MIT"
+ },
+ {
+  "name": "genre-metroidvania-roguelike",
+  "repo": "arjun988/blender-skills",
+  "path": ".claude/skills/genre-metroidvania-roguelike",
+  "licence": "MIT"
+ },
+ {
+  "name": "genre-narrative-vn",
+  "repo": "arjun988/blender-skills",
+  "path": ".claude/skills/genre-narrative-vn",
+  "licence": "MIT"
+ },
+ {
+  "name": "genre-open-world-sandbox",
+  "repo": "arjun988/blender-skills",
+  "path": ".claude/skills/genre-open-world-sandbox",
+  "licence": "MIT"
+ },
+ {
+  "name": "genre-puzzle-platformer",
+  "repo": "arjun988/blender-skills",
+  "path": ".claude/skills/genre-puzzle-platformer",
+  "licence": "MIT"
+ },
+ {
+  "name": "genre-racing-sports",
+  "repo": "arjun988/blender-skills",
+  "path": ".claude/skills/genre-racing-sports",
+  "licence": "MIT"
+ },
+ {
+  "name": "genre-rpg",
+  "repo": "arjun988/blender-skills",
+  "path": ".claude/skills/genre-rpg",
+  "licence": "MIT"
+ },
+ {
+  "name": "genre-shooter",
+  "repo": "arjun988/blender-skills",
+  "path": ".claude/skills/genre-shooter",
+  "licence": "MIT"
+ },
+ {
+  "name": "genre-soulslike",
+  "repo": "arjun988/blender-skills",
+  "path": ".claude/skills/genre-soulslike",
+  "licence": "MIT"
+ },
+ {
+  "name": "genre-stealth",
+  "repo": "arjun988/blender-skills",
+  "path": ".claude/skills/genre-stealth",
+  "licence": "MIT"
+ },
+ {
+  "name": "genre-strategy-sim",
+  "repo": "arjun988/blender-skills",
+  "path": ".claude/skills/genre-strategy-sim",
+  "licence": "MIT"
+ },
+ {
+  "name": "genre-survival",
+  "repo": "arjun988/blender-skills",
+  "path": ".claude/skills/genre-survival",
+  "licence": "MIT"
+ },
+ {
+  "name": "geometry-nodes",
+  "repo": "arjun988/blender-skills",
+  "path": ".claude/skills/geometry-nodes",
+  "licence": "MIT"
+ },
+ {
+  "name": "godot-export",
+  "repo": "arjun988/blender-skills",
+  "path": ".claude/skills/godot-export",
+  "licence": "MIT"
+ },
+ {
+  "name": "hair-groom",
+  "repo": "arjun988/blender-skills",
+  "path": ".claude/skills/hair-groom",
+  "licence": "MIT"
+ },
+ {
+  "name": "hand-painted-style",
+  "repo": "arjun988/blender-skills",
+  "path": ".claude/skills/hand-painted-style",
+  "licence": "MIT"
+ },
+ {
+  "name": "hard-surface",
+  "repo": "arjun988/blender-skills",
+  "path": ".claude/skills/hard-surface",
+  "licence": "MIT"
+ },
+ {
+  "name": "hd-2d-style",
+  "repo": "arjun988/blender-skills",
+  "path": ".claude/skills/hd-2d-style",
+  "licence": "MIT"
+ },
+ {
+  "name": "historical-worlds",
+  "repo": "arjun988/blender-skills",
+  "path": ".claude/skills/historical-worlds",
+  "licence": "MIT"
+ },
+ {
+  "name": "horror-style",
+  "repo": "arjun988/blender-skills",
+  "path": ".claude/skills/horror-style",
+  "licence": "MIT"
+ },
+ {
+  "name": "indie-horror-aesthetics",
+  "repo": "arjun988/blender-skills",
+  "path": ".claude/skills/indie-horror-aesthetics",
+  "licence": "MIT"
+ },
+ {
+  "name": "isometric-style",
+  "repo": "arjun988/blender-skills",
+  "path": ".claude/skills/isometric-style",
+  "licence": "MIT"
+ },
+ {
+  "name": "lighting",
+  "repo": "arjun988/blender-skills",
+  "path": ".claude/skills/lighting",
+  "licence": "MIT"
+ },
+ {
+  "name": "liminal-space-style",
+  "repo": "arjun988/blender-skills",
+  "path": ".claude/skills/liminal-space-style",
+  "licence": "MIT"
+ },
+ {
+  "name": "lod-pipeline",
+  "repo": "arjun988/blender-skills",
+  "path": ".claude/skills/lod-pipeline",
+  "licence": "MIT"
+ },
+ {
+  "name": "lookdev",
+  "repo": "arjun988/blender-skills",
+  "path": ".claude/skills/lookdev",
+  "licence": "MIT"
+ },
+ {
+  "name": "lowpoly-style",
+  "repo": "arjun988/blender-skills",
+  "path": ".claude/skills/lowpoly-style",
+  "licence": "MIT"
+ },
+ {
+  "name": "manga-style",
+  "repo": "arjun988/blender-skills",
+  "path": ".claude/skills/manga-style",
+  "licence": "MIT"
+ },
+ {
+  "name": "mascot-puppet-horror",
+  "repo": "arjun988/blender-skills",
+  "path": ".claude/skills/mascot-puppet-horror",
+  "licence": "MIT"
+ },
+ {
+  "name": "materials",
+  "repo": "arjun988/blender-skills",
+  "path": ".claude/skills/materials",
+  "licence": "MIT"
+ },
+ {
+  "name": "minimalist-style",
+  "repo": "arjun988/blender-skills",
+  "path": ".claude/skills/minimalist-style",
+  "licence": "MIT"
+ },
+ {
+  "name": "neon-retrofuturism",
+  "repo": "arjun988/blender-skills",
+  "path": ".claude/skills/neon-retrofuturism",
+  "licence": "MIT"
+ },
+ {
+  "name": "noir-style",
+  "repo": "arjun988/blender-skills",
+  "path": ".claude/skills/noir-style",
+  "licence": "MIT"
+ },
+ {
+  "name": "painterly-style",
+  "repo": "arjun988/blender-skills",
+  "path": ".claude/skills/painterly-style",
+  "licence": "MIT"
+ },
+ {
+  "name": "physics-sim",
+  "repo": "arjun988/blender-skills",
+  "path": ".claude/skills/physics-sim",
+  "licence": "MIT"
+ },
+ {
+  "name": "pixel-art-style",
+  "repo": "arjun988/blender-skills",
+  "path": ".claude/skills/pixel-art-style",
+  "licence": "MIT"
+ },
+ {
+  "name": "procedural-modeling",
+  "repo": "arjun988/blender-skills",
+  "path": ".claude/skills/procedural-modeling",
+  "licence": "MIT"
+ },
+ {
+  "name": "prop-artist",
+  "repo": "arjun988/blender-skills",
+  "path": ".claude/skills/prop-artist",
+  "licence": "MIT"
+ },
+ {
+  "name": "psx-horror-style",
+  "repo": "arjun988/blender-skills",
+  "path": ".claude/skills/psx-horror-style",
+  "licence": "MIT"
+ },
+ {
+  "name": "qa-review",
+  "repo": "arjun988/blender-skills",
+  "path": ".claude/skills/qa-review",
+  "licence": "MIT"
+ },
+ {
+  "name": "realistic-style",
+  "repo": "arjun988/blender-skills",
+  "path": ".claude/skills/realistic-style",
+  "licence": "MIT"
+ },
+ {
+  "name": "rendering",
+  "repo": "arjun988/blender-skills",
+  "path": ".claude/skills/rendering",
+  "licence": "MIT"
+ },
+ {
+  "name": "retopology",
+  "repo": "arjun988/blender-skills",
+  "path": ".claude/skills/retopology",
+  "licence": "MIT"
+ },
+ {
+  "name": "retro-16bit-style",
+  "repo": "arjun988/blender-skills",
+  "path": ".claude/skills/retro-16bit-style",
+  "licence": "MIT"
+ },
+ {
+  "name": "retro-8bit-style",
+  "repo": "arjun988/blender-skills",
+  "path": ".claude/skills/retro-8bit-style",
+  "licence": "MIT"
+ },
+ {
+  "name": "rigging",
+  "repo": "arjun988/blender-skills",
+  "path": ".claude/skills/rigging",
+  "licence": "MIT"
+ },
+ {
+  "name": "scene-assembly",
+  "repo": "arjun988/blender-skills",
+  "path": ".claude/skills/scene-assembly",
+  "licence": "MIT"
+ },
+ {
+  "name": "sci-fi-punk-worlds",
+  "repo": "arjun988/blender-skills",
+  "path": ".claude/skills/sci-fi-punk-worlds",
+  "licence": "MIT"
+ },
+ {
+  "name": "sculpting",
+  "repo": "arjun988/blender-skills",
+  "path": ".claude/skills/sculpting",
+  "licence": "MIT"
+ },
+ {
+  "name": "set-dressing",
+  "repo": "arjun988/blender-skills",
+  "path": ".claude/skills/set-dressing",
+  "licence": "MIT"
+ },
+ {
+  "name": "stop-motion-craft-style",
+  "repo": "arjun988/blender-skills",
+  "path": ".claude/skills/stop-motion-craft-style",
+  "licence": "MIT"
+ },
+ {
+  "name": "stylized-style",
+  "repo": "arjun988/blender-skills",
+  "path": ".claude/skills/stylized-style",
+  "licence": "MIT"
+ },
+ {
+  "name": "texture-workflow",
+  "repo": "arjun988/blender-skills",
+  "path": ".claude/skills/texture-workflow",
+  "licence": "MIT"
+ },
+ {
+  "name": "unity-export",
+  "repo": "arjun988/blender-skills",
+  "path": ".claude/skills/unity-export",
+  "licence": "MIT"
+ },
+ {
+  "name": "unreal-export",
+  "repo": "arjun988/blender-skills",
+  "path": ".claude/skills/unreal-export",
+  "licence": "MIT"
+ },
+ {
+  "name": "uv-workflow",
+  "repo": "arjun988/blender-skills",
+  "path": ".claude/skills/uv-workflow",
+  "licence": "MIT"
+ },
+ {
+  "name": "vector-style",
+  "repo": "arjun988/blender-skills",
+  "path": ".claude/skills/vector-style",
+  "licence": "MIT"
+ },
+ {
+  "name": "vegetation-artist",
+  "repo": "arjun988/blender-skills",
+  "path": ".claude/skills/vegetation-artist",
+  "licence": "MIT"
+ },
+ {
+  "name": "vehicle-artist",
+  "repo": "arjun988/blender-skills",
+  "path": ".claude/skills/vehicle-artist",
+  "licence": "MIT"
+ },
+ {
+  "name": "vfx-fx",
+  "repo": "arjun988/blender-skills",
+  "path": ".claude/skills/vfx-fx",
+  "licence": "MIT"
+ },
+ {
+  "name": "visual-console-eras",
+  "repo": "arjun988/blender-skills",
+  "path": ".claude/skills/visual-console-eras",
+  "licence": "MIT"
+ },
+ {
+  "name": "voxel-style",
+  "repo": "arjun988/blender-skills",
+  "path": ".claude/skills/voxel-style",
+  "licence": "MIT"
+ },
+ {
+  "name": "frontend-slides",
+  "repo": "zarazhangrui/frontend-slides",
+  "path": "",
+  "licence": "MIT"
+ },
+ {
+  "name": "ppt-master",
+  "repo": "hugohe3/ppt-master",
+  "path": "skills/ppt-master",
+  "licence": "MIT",
+  "linkOnly": "allowed, but too big for the 50 MB plugin limit"
+ },
+ {
+  "name": "slides",
+  "repo": "nextlevelbuilder/ui-ux-pro-max-skill",
+  "path": "cli/assets/skills/slides",
+  "licence": "MIT"
+ },
+ {
+  "name": "diagram-design",
+  "repo": "cathrynlavery/diagram-design",
+  "path": "skills/diagram-design",
+  "licence": "MIT"
+ },
+ {
+  "name": "archify",
+  "repo": "tt-a1i/archify",
+  "path": "archify",
+  "licence": "Apache-2.0",
+  "linkOnly": "allowed, but too big for the 50 MB plugin limit"
+ },
+ {
+  "name": "stack-diagram",
+  "repo": "caru-ini/stack-diagram",
+  "path": "skills/stack-diagram",
+  "licence": "MIT"
+ },
+ {
+  "name": "generate-diagram",
+  "repo": "llmsresearch/paperbanana",
+  "path": ".claude/skills/generate-diagram",
+  "licence": "MIT",
+  "changed": "a name and description were added at the top"
+ },
+ {
+  "name": "figure-studio",
+  "repo": "ConardLi/garden-skills",
+  "path": "skills/figure-studio",
+  "licence": "MIT"
+ },
+ {
+  "name": "beautiful-article",
+  "repo": "ConardLi/garden-skills",
+  "path": "skills/beautiful-article",
+  "licence": "MIT"
+ },
+ {
+  "name": "web-video-presentation",
+  "repo": "ConardLi/garden-skills",
+  "path": "skills/web-video-presentation",
+  "licence": "MIT"
+ },
+ {
+  "name": "conceptcraft",
+  "repo": "maraja/conceptcraft",
+  "path": "",
+  "licence": "MIT"
+ }
+]

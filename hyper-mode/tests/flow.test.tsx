@@ -345,6 +345,7 @@ describe('the mode rules', () => {
     const w = world(on)
     on('session.compact', (_, e) => ({ messages: e.messages }) as never)
     await $.session.start(START)
+    await $.command.run({ command: 'hyper', args: 'adhd' } as never)
     await $.command.run({ command: 'hyper', args: 'check' } as never)
     await $.prompt.submit(typed('one'))
     await $.prompt.submit(typed('two'))
@@ -426,9 +427,17 @@ describe('the mode rules', () => {
 })
 
 describe('ADHD mode', () => {
+  test('starts off in a new chat', async ($, on) => {
+    const w = world(on)
+    await $.session.start(START)
+    await $.prompt.submit(typed('one'))
+    expect(w.sent[0]?.context.join().includes('ADHD mode is on')).toBe(false)
+  })
+
   test('gives every chat the whole skill once, then a reminder with every message', async ($, on) => {
     const w = world(on)
     await $.session.start(START)
+    await $.command.run({ command: 'hyper', args: 'adhd' } as never)
     await $.prompt.submit(typed('one'))
     await $.prompt.submit(typed('two'))
     expect(w.sent[0]?.context.join()).toContain('THE FULL SKILL')
@@ -440,6 +449,7 @@ describe('ADHD mode', () => {
   test('stops in a chat only when asked in so many words', async ($, on) => {
     const w = world(on)
     await $.session.start(START)
+    await $.command.run({ command: 'hyper', args: 'adhd' } as never)
     await $.prompt.submit(typed('Put this in my file: Stop only if I say "stop adhd mode".'))
     expect(w.sent[0]?.context.join()).toContain('THE FULL SKILL')
     await $.prompt.submit(typed('Stop ADHD mood please'))
@@ -455,6 +465,7 @@ describe('ADHD mode', () => {
     const w = world(on)
     w.files = {}
     await $.session.start(START)
+    await $.command.run({ command: 'hyper', args: 'adhd' } as never)
     await $.prompt.submit(typed('one'))
     expect(w.sent[0]?.context.join()).toContain('Shape every reply that way: the next action first')
   })

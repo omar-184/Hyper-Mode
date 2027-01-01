@@ -33,7 +33,7 @@ export const MODE_HINTS: Record<Mode, string> = {
 
 export const CLINICAL_HINT = 'Every fact cited, UK guidelines first, nothing guessed, doses flagged for you.'
 export const DESIGN_HINT = 'Claude picks from your design skills. They cost nothing while this is off.'
-export const ADHD_HINT = 'Short replies that start with your next action. On in every chat unless you stop it there.'
+export const ADHD_HINT = 'Short replies that start with your next action. Only in this chat: a new one starts with it off.'
 
 const RULES: Record<Exclude<RuleSet, 'adhd' | 'design'>, string> = {
   plan: [
@@ -89,7 +89,7 @@ export const inForce = (mode: Mode, isClinical: boolean, isAdhd: boolean, isDesi
   ...(isAdhd ? (['adhd'] as const) : []),
 ]
 
-/** "Run + Clinical", or nothing. ADHD is on everywhere, so it is not named. */
+/** "Run + Clinical", or nothing. ADHD is not named: its own switch shows it. */
 export const modeName = (mode: Mode, isClinical: boolean, isDesign = false): string =>
   inForce(mode, isClinical, false, isDesign).map(set => SET_NAMES[set]).join(' + ')
 
@@ -97,7 +97,7 @@ export const modeName = (mode: Mode, isClinical: boolean, isDesign = false): str
 export const rulesOf = (set: Exclude<RuleSet, 'design'>, skill: string): string =>
   set !== 'adhd'
     ? RULES[set]
-    : `ADHD mode is on: the person has ADHD and wants it in every chat. Shape every reply that way: ${ADHD_CORE}${
+    : `ADHD mode is on: the person has ADHD and switched it on in this chat. Shape every reply that way: ${ADHD_CORE}${
         skill === '' ? '' : `\nThese are the full rules, the i-have-adhd skill. It is loaded now, so do not load it again:\n\n${skill}`
       }`
 

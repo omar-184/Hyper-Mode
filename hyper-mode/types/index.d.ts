@@ -28,7 +28,7 @@ export type Card = {
 /** Kept with the conversation: a resumed chat has it back, and an edited message puts back what stood then. */
 export type Chat = {
   mode: Mode
-  /** On in every chat until the person stops it in that one. */
+  /** Off in a new chat until the person switches it on. */
   isAdhd: boolean
   /** Like the mode, these belong to this chat alone: a new one starts with both off. */
   isClinical: boolean

@@ -57,9 +57,9 @@ Start a new chat. The row above the message box shows the modes. Press one, or t
 
 To switch off Clinical, Design or ADHD, press it again or add `off`, such as `/hyper design off`.
 
-**Every switch belongs to one chat.** A new chat starts with everything off except ADHD.
+**Every switch belongs to one chat.** A new chat starts with everything off.
 
-**ADHD mode is on by default.** It tells Claude that you have ADHD and want replies shaped for it. If that is not you, press **ADHD** in the row, or type `/hyper adhd off`. You need to do this in each new chat.
+**ADHD mode** tells Claude that you have ADHD and want replies shaped for it. Switch it on in each chat where you want it.
 
 Clinical mode does not make Claude a clinician. Check every dose and every recommendation against the source yourself.
 

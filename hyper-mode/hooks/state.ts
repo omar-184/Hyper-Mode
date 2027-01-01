@@ -6,7 +6,7 @@ import type { Chat, Note, Project, View } from '../types'
 export const NAME = 'hyper-mode'
 
 const NEW_CHAT: Chat = {
-  mode: 'off', isAdhd: true, isClinical: false, isDesign: false, designTypes: [], designOff: [], card: null, told: [], isLost: false,
+  mode: 'off', isAdhd: false, isClinical: false, isDesign: false, designTypes: [], designOff: [], card: null, told: [], isLost: false,
 }
 const NEW_VIEW: View = {
   ask: 'none', isHidden: false, isBusy: false, countdown: null, armed: null, isOfferClosed: false,

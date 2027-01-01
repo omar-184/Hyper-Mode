@@ -33,6 +33,20 @@ shutil.copy(LIVE / '.claude-plugin/plugin.json', MOD / '.claude-plugin')
 shutil.copy(LIVE / 'tsconfig.json', MOD)
 shutil.copy(ROOT / 'LICENSE', MOD)
 shutil.copy(ROOT / 'tools/mod-readme.md', MOD / 'README.md')
+# The maintainer's own copy starts each chat with ADHD mode on. In the public one it starts off: it tells Claude the person has ADHD.
+for file, old, new in [
+    ('hooks/state.ts', 'isAdhd: true', 'isAdhd: false'),
+    ('hooks/text.ts', 'On in every chat unless you stop it there.', 'Only in this chat: a new one starts with it off.'),
+    ('hooks/text.ts', 'the person has ADHD and wants it in every chat.', 'the person has ADHD and switched it on in this chat.'),
+    ('hooks/text.ts', 'ADHD is on everywhere, so it is not named.', 'ADHD is not named: its own switch shows it.'),
+    ('types/index.d.ts', 'On in every chat until the person stops it in that one.', 'Off in a new chat until the person switches it on.'),
+    ('tests/flow.test.tsx', "test('starts on in a new chat'", "test('starts off in a new chat'"),
+    ('tests/flow.test.tsx', "includes('ADHD mode is on')).toBe(true)", "includes('ADHD mode is on')).toBe(false)"),
+    ('tests/words.test.ts', 'and ADHD is on without being named', 'and ADHD is not named'),
+]:
+    text = (MOD / file).read_text('utf-8')
+    assert text.count(old) == 1, f'{file} changed: {old}'
+    (MOD / file).write_text(text.replace(old, new), 'utf-8', newline='')
 kept = [i for i in index if 'linkOnly' not in by[i['name']]]
 for item in kept:
     name = item['name']

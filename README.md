@@ -1,3 +1,5 @@
+<img src="docs/icon.svg" alt="" width="72">
+
 # Hyper Mode
 
 A mod for Claude Code and the Claude desktop app. It adds one row above the message box and one side panel, so you can choose how Claude works, see the next step, and approve it with a button.
@@ -5,7 +7,7 @@ A mod for Claude Code and the Claude desktop app. It adds one row above the mess
 This repository has two things:
 
 - **Hyper Mode**, the mod itself.
-- **Hyper Mode workshop**, an optional desktop app for changing the mod in plain words.
+- **Hyper Mode workshop**, an optional desktop app for changing the mod in plain words, and for designing how it looks.
 
 ## Install the mod
 
@@ -57,9 +59,9 @@ Start a new chat. The row above the message box shows the modes. Press one, or t
 
 To switch off Clinical, Design or ADHD, press it again or add `off`, such as `/hyper design off`.
 
-**Every switch belongs to one chat.** A new chat starts with everything off.
+**Every switch belongs to one chat.** A new chat starts with everything off except ADHD.
 
-**ADHD mode** tells Claude that you have ADHD and want replies shaped for it. Switch it on in each chat where you want it.
+**ADHD mode is on by default.** It tells Claude that you have ADHD and want replies shaped for it. To switch it off, press **ADHD** in the row, or type `/hyper adhd off`. You need to do this in each new chat.
 
 Clinical mode does not make Claude a clinician. Check every dose and every recommendation against the source yourself.
 
@@ -84,6 +86,18 @@ You need Windows, the Claude desktop app, Claude Code in a terminal, and the mod
 
 It asks for full access because it edits files and runs the mod's tests on your PC. The artifact is private to you. Read [index.html](workshop/index.html) first if you want to see all it does.
 
+### Design how the mod looks
+
+![The Design tab of the workshop: a preview of the chat row and side panel, with the style of the selected button on the right](docs/design-tab.png)
+
+1. In the workshop, open the **Design** tab and choose **New look…**. You can save several looks.
+2. Click a part to change its colors, border, spacing and text. Double-click words to rewrite them.
+3. Drag a part anywhere. Green bars suggest places to drop it, and **Undo** takes back any step.
+4. Press **Use this look**, **Review and install**, then **Check and install**.
+5. Quit Claude from the system tray and open it again.
+
+The preview is a close drawing, so spacing and corners may differ a little in Claude. The mode, the next step and its button cannot be hidden, and approval questions cannot be reworded.
+
 ## Update or remove
 
 | Installed with | Update | Remove |
@@ -92,7 +106,9 @@ It asks for full access because it edits files and runs the mod's tests on your 
 | Two commands | `claude plugin marketplace update hyper-mode`, then `claude plugin update hyper-mode@hyper-mode` | `claude plugin uninstall hyper-mode@hyper-mode` |
 | claude.ai | Upload the new file | Remove it at [claude.ai/customize/plugins](https://claude.ai/customize/plugins) |
 
-Restart Claude afterwards. Changes you made with the workshop are replaced by an update, and the version you had is kept in `.claude\backups`.
+To update the workshop, download its new zip, then ask Claude in the extracted folder to read `index.html` and publish it unchanged as a new version of your Hyper Mode workshop artifact.
+
+Restart Claude afterwards. Changes you made with the workshop, your looks included, are replaced by an update, and the version you had is kept in `.claude\backups`.
 
 ## If it does not show
 

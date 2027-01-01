@@ -1,12 +1,14 @@
 import type { ElementTable, EngineInterface, RenderChildren, RenderElement } from 'claude-code'
 
-import type { Card, Mode, View } from '../types'
+import type { Card, Mode, RowPart, View } from '../types'
 import {
   cancelResume, chooseMode, openPanel, pauseRun, pressApprove, pressDidMine, pressDo, pressLoad, pressReply, pressSureReply, pressYes, resume, setAdhd, setClinical, setDesign,
 } from './actions'
 import { repliesOf, startsPlan } from './card'
 import { getRepos, siteWords } from './publish'
 import { getChat, getProject, getView, isInSpare, noteToOffer, setView } from './state'
+import { arrange, roomFor, ROW_PARTS, spotsOf } from './skin'
+import type { Skin } from './skin'
 import { MODE_NAMES, modeName } from './text'
 import { ago, clockTime, inWords } from './usage'
 
@@ -83,7 +85,8 @@ export const moveText = (shown: Card): string =>
     : shown.next || (shown.left.length > 0 ? 'Nothing to do right now.' : 'Nothing left to do.')
 
 /** The one row above the message box, or null for none. */
-export async function drawRow($: EngineInterface, kit: Kit, isWorking: boolean, columns: number): Promise<RenderElement | null> {
+export async function drawRow($: EngineInterface, skin: Skin, isWorking: boolean, columns: number): Promise<RenderElement | null> {
+  const { kit } = skin
   const { Box, Text, Button } = kit
   const now = await $.clock.now()
   const { mode, isAdhd, isClinical, isDesign, card } = await getChat($)
@@ -95,24 +98,25 @@ export async function drawRow($: EngineInterface, kit: Kit, isWorking: boolean, 
   // Long replies would squeeze the words beside them, so they go beneath as well.
   const isTight = columns < 60 + (card === null ? 0 : repliesOf(card).join('').length)
   // `isWhole`: the words may not be cut, so where the row is narrow the buttons go beneath them.
-  const line = (left: RenderChildren, right: RenderChildren, isWhole = false) => {
+  const line = (left: RenderChildren, right: RenderChildren, isWhole = false, free: RenderChildren = null, room = {}) => {
     const isStacked = isWhole && isTight
 
     return (
-      <Box flexDirection={isStacked ? 'column' : 'row'} alignItems={isStacked ? 'stretch' : 'center'} gap={1}>
+      <Box flexDirection={isStacked ? 'column' : 'row'} alignItems={isStacked ? 'stretch' : 'center'} gap={1} {...skin.box('row')} {...room}>
         <Box flexGrow={1} flexShrink={1} minWidth={0} alignItems="center" gap={1}>
           {left}
         </Box>
         <Box flexShrink={0} alignItems="center" justifyContent="flex-end" flexWrap={isStacked ? 'wrap' : 'nowrap'} gap={1}>
           {right}
         </Box>
+        {free}
       </Box>
     )
   }
   // Shown whole, never cut: the person is about to agree to it, or to say they did it.
   const allWords = (text: string, color?: string) => (
     <Box flexShrink={1} minWidth={0}>
-      <Text color={color} wrap="wrap">
+      <Text {...(color !== undefined && { color })} {...skin.text('step')} wrap="wrap">
         {text}
       </Text>
     </Box>
@@ -123,7 +127,7 @@ export async function drawRow($: EngineInterface, kit: Kit, isWorking: boolean, 
       allWords(text, color)
     ) : (
       <Box flexShrink={1} minWidth={0}>
-        <Text color={color} wrap="truncate-end" maxLines={1}>
+        <Text {...(color !== undefined && { color })} {...skin.text('step')} wrap="truncate-end" maxLines={1}>
           {text}
         </Text>
       </Box>
@@ -210,7 +214,7 @@ export async function drawRow($: EngineInterface, kit: Kit, isWorking: boolean, 
   const name = modeName(mode, isClinical, isDesign)
   const chip = (
     <Button key="mode" label={`Work mode: ${name || 'none'}. Change it`} onPress={() => setView($, { ask: 'mode' })}>
-      <Text color={mode === 'run' ? 'autoAccept' : undefined}>{name || 'Mode'} ▾</Text>
+      <Text color={mode === 'run' && skin.look.parts?.mode?.color === undefined ? 'autoAccept' : undefined}>{skin.word(name || 'Mode')} ▾</Text>
     </Button>
   )
   // Only what needs a look: a site being built, or one that failed. The rest is in the panel.
@@ -218,7 +222,7 @@ export async function drawRow($: EngineInterface, kit: Kit, isWorking: boolean, 
   const yours = card !== null && card.by !== 'you' ? card.you.length : 0
   const link = (key: string, text: string, color?: string) => (
     <Button key={key} label={text} plain onPress={() => openPanel($)}>
-      <Text color={color} dimColor={color === undefined}>
+      <Text {...(color !== undefined && { color })} {...skin.text('link', color === undefined)}>
         {text}
       </Text>
     </Button>
@@ -230,21 +234,35 @@ export async function drawRow($: EngineInterface, kit: Kit, isWorking: boolean, 
     card !== null && card.left.length > 0 && link('left', `${card.left.length} left`),
   ].filter(Boolean)
 
-  return line(
-    [
-      chip,
+  const drawn: Record<RowPart, RenderChildren> = {
+    mode: chip,
+    step:
       !isWorking &&
-        card !== null &&
-        (card.by === 'you' ? allWords : words)(
-          moveText(card), { claude: undefined, wait: 'inactive', approve: 'warning', you: 'warning' }[card.by],
-        ),
-    ],
-    [
-      !isWorking && card !== null && moveButtons($, kit, card, view, mode),
-      columns >= 80 && links.slice(0, isWorking ? links.length : 1),
-      more,
-      hide,
-    ],
-    !isWorking && card !== null && card.by !== 'wait',
+      card !== null &&
+      (card.by === 'you' ? allWords : words)(
+        moveText(card), { claude: undefined, wait: 'inactive', approve: 'warning', you: 'warning' }[card.by],
+      ),
+    moves: !isWorking && card !== null && moveButtons($, kit, card, view, mode),
+    links: columns >= 80 && links.slice(0, isWorking ? links.length : 1),
+    more,
+    hide,
+  }
+  // The words take the room that is left: what the look puts before them stays on their side.
+  const shown = arrange(ROW_PARTS, skin.look.row, skin.look.rowHidden)
+  const isWhole = !isWorking && card !== null && card.by !== 'wait'
+  const spots = isWhole && isTight ? [] : spotsOf(skin.look.rowAt, shown, skin.surface, columns)
+  const order = shown.filter(part => !spots.some(([free]) => free === part))
+  const split = order.indexOf('step') + 1
+
+  return line(
+    order.slice(0, split).map(part => drawn[part]),
+    order.slice(split).map(part => drawn[part]),
+    isWhole,
+    spots.map(([part, { x, y, w }]) => (
+      <Box position="absolute" left={x} top={y} alignItems="center" gap={1} {...(part === 'step' && { width: w })}>
+        {drawn[part]}
+      </Box>
+    )),
+    roomFor(spots),
   )
 }

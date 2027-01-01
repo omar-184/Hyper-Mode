@@ -1,20 +1,23 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <title>Hyper Mode workshop</title>
-<meta name="claude:search" content="A desktop app for changing the Hyper Mode mod for Claude. Describe a change in plain words and Claude edits a draft; see the differences, run the mod's tests, install, go back to an earlier version, manage the design skill library and build the cloud copy. A compact bar with four tabs over rounded cards, black or white by theme with blue accents. Also: mod editor, plugin manager, mod updater.">
+<meta name="claude:search" content="A desktop app for changing the Hyper Mode mod for Claude. Describe a change in plain words and Claude edits a draft; see the differences, run the mod's tests, install, go back to an earlier version, manage the design skill library and build the cloud copy. A Design tab draws the mod's chat row and side panel: click a part to restyle or reword it, drag it anywhere, keep several looks. A compact bar with five tabs over square-cut blocks in ink, white and lime, taken from its icon: an H made of two parts that plug together. Also: mod editor, plugin manager, mod updater.">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <script type="application/json" id="claude-artifacts-manifest">{"permissions":["full-access"]}</script>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600&display=swap">
 <style>
-/* Colors, pills and opening cards come from the Skill Shelf; the layout is a tool's: compact bar, one left edge */
+/* The look comes from the icon: an H of two blocks, where a round tab plugs into a socket.
+   White (ink in light) says where things stand, lime is what to press next, and .part + .plug join the two. Blocks have small corners, never pills. */
 :root{
-  --bg:#000;--surface:#0d0e10;--line:#26282d;--on:#24272d;--fg:#fff;--muted:#a9adb6;--accent:#8fb8ff;--add:#10301d;--del:#3d1a1b;--good:#7fdca0;--bad:#ff9d94;
-  --sans:-apple-system,BlinkMacSystemFont,system-ui,"Segoe UI",Roboto,"Noto Sans Arabic",sans-serif;
+  --bg:#101312;--surface:#191d1b;--line:#303732;--on:#2b322d;--fg:#fff;--muted:#a8b1aa;--accent:#c6f536;--add:#29350f;--del:#3f1d1a;--good:#c6f536;--bad:#ff9d94;--tile:none;
+  --lime:#c6f536;--ink:#101312;
+  --sans:Rubik,-apple-system,BlinkMacSystemFont,system-ui,"Segoe UI",Roboto,"Noto Sans Arabic",sans-serif;
   --mono:ui-monospace,"SF Mono","Cascadia Code",Consolas,monospace;
-  --ease:cubic-bezier(.32,.72,0,1);
+  --ease:cubic-bezier(.32,.72,0,1);--out:cubic-bezier(.23,1,.32,1);
   color-scheme:dark;
 }
-@media (prefers-color-scheme:light){:root:not([data-theme="dark"]){--bg:#fff;--surface:#f5f7fa;--line:#d9dde4;--on:#e3e7ee;--fg:#000;--muted:#4a4f59;--accent:#1d4ed8;--add:#dcf5e3;--del:#fde4e2;--good:#146c35;--bad:#a3241b;color-scheme:light}}
-:root[data-theme="light"]{--bg:#fff;--surface:#f5f7fa;--line:#d9dde4;--on:#e3e7ee;--fg:#000;--muted:#4a4f59;--accent:#1d4ed8;--add:#dcf5e3;--del:#fde4e2;--good:#146c35;--bad:#a3241b;color-scheme:light}
+@media (prefers-color-scheme:light){:root:not([data-theme="dark"]){--bg:#fff;--surface:#f4f6f1;--line:#d5dbcf;--on:#e4e9dd;--fg:#101312;--muted:#4b534d;--accent:#4a6300;--add:#e7f6bd;--del:#fde4e2;--good:#4a6300;--bad:#a3241b;--tile:#101312;color-scheme:light}}
+:root[data-theme="light"]{--bg:#fff;--surface:#f4f6f1;--line:#d5dbcf;--on:#e4e9dd;--fg:#101312;--muted:#4b534d;--accent:#4a6300;--add:#e7f6bd;--del:#fde4e2;--good:#4a6300;--bad:#a3241b;--tile:#101312;color-scheme:light}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
 /* Spacing: 4 8 12 16 20 24 40. 8 between controls, 12 between cards, 20 inside a card, 40 between sections. One left edge for everything. */
@@ -34,15 +37,25 @@ h3{font-size:1rem;line-height:1.5;overflow-wrap:anywhere}
 .sec{margin-top:2.5rem}
 .sec-head{display:grid;gap:.25rem;margin-bottom:1rem}.sec-head .soft{max-width:92ch;text-wrap:pretty}
 .stack{display:grid;gap:.75rem}
-svg{flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+svg{flex:none;fill:none;stroke:currentColor;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+.mark{fill:currentColor;stroke:none;overflow:visible}
 
-.btn,.pick{flex:none;min-height:2.75rem;font-size:.9375rem;font-weight:500;line-height:1.25;border:1px solid var(--line);border-radius:999px}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;padding:.5rem 1rem;color:var(--fg);background:transparent;text-decoration:none;transition:transform .15s ease-out,border-color .15s,opacity .15s}
+.btn,.pick{flex:none;min-height:2.75rem;font-size:.9375rem;font-weight:500;line-height:1.25;border:1px solid var(--line);border-radius:10px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;padding:.5rem 1rem;color:var(--fg);background-color:transparent;text-decoration:none;transition:transform .15s var(--out),background-color .15s,border-color .15s,color .15s,opacity .15s}
 .btn:active{transform:scale(.97)}
-.btn.main{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+.btn.main{background:var(--lime);color:var(--ink);border-color:var(--lime)}
 .btn.sure{border-color:var(--bad);color:var(--bad)}
 .btn:disabled,select:disabled{opacity:.45;cursor:default;transform:none}
 .row{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center}
+/* The joint, in the icon's proportions: tab 10, gap 4, socket 14. Pressing the button pushes it home. */
+.join{display:flex;gap:4px;--under:var(--bg)}
+.card .join{--under:var(--surface)}
+.part{position:relative;z-index:1;display:flex;align-items:center;background:var(--fg);color:var(--bg);border-radius:10px}
+.part:not(:has(+[hidden]))::after{content:"";position:absolute;left:calc(100% - 1px);top:calc(50% - 10px);width:15px;height:20px;background:inherit;border-radius:0 10px 10px 0;pointer-events:none}
+.part .pick{background-color:transparent;border:0}
+.part :focus-visible{outline-offset:-4px;outline-color:var(--bg)}
+.btn.plug{border:0;padding-left:1.75rem;background:radial-gradient(circle at 0 50%,var(--under) 13.5px,transparent 14px) var(--lime)}
+.btn.plug:active{transform:translateX(-3px)}
 .end{margin-inline-start:auto}
 .pick{max-width:100%;padding:0 2.5rem 0 1rem;appearance:none;text-overflow:ellipsis;background:var(--surface) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23808590' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") right 1rem center/14px no-repeat}
 .pick option{background:var(--surface);color:var(--fg)}
@@ -50,13 +63,19 @@ svg{flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;
 /* Top bar: name and tabs on one line, always in reach */
 .bar{position:sticky;top:0;z-index:5;padding:.75rem 0;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:.75rem 1.5rem;margin-bottom:.75rem}
 .bar::before{content:"";position:absolute;inset:0 calc(50% - 50vw);z-index:-1;pointer-events:none;background:color-mix(in srgb,var(--bg) 82%,transparent);-webkit-backdrop-filter:blur(20px) saturate(180%);backdrop-filter:blur(20px) saturate(180%)}
+.bar header{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;column-gap:.75rem}
+.logo{grid-row:span 2;display:grid;background:var(--tile);border-radius:22%;color:#fff}
+.logo svg{height:2.5rem;width:auto}
+.logo .b{fill:var(--lime)}
+:root[data-theme="light"] .app:not(.boot) .logo{padding:.5rem .5625rem}:root[data-theme="light"] .app:not(.boot) .logo svg{height:1.5rem}
+@media (prefers-color-scheme:light){:root:not([data-theme="dark"]) .app:not(.boot) .logo{padding:.5rem .5625rem}:root:not([data-theme="dark"]) .app:not(.boot) .logo svg{height:1.5rem}}
 #ver{font-variant-numeric:tabular-nums}
-#tabs{position:relative;display:flex;padding:3px;background:var(--surface);border:1px solid var(--line);border-radius:999px}
-#tabs i{position:absolute;inset:3px auto 3px 0;width:var(--w,0);transform:translateX(var(--x,0));background:var(--on);border-radius:999px;transition:transform .35s var(--ease),width .35s var(--ease)}
-#tabs button{position:relative;flex:1 1 auto;min-height:2.5rem;padding:0 1rem;border:0;border-radius:999px;background:none;font-size:.9375rem;font-weight:500;white-space:nowrap;color:var(--muted);transition:color .2s}
-#tabs [aria-selected=true]{color:var(--fg)}
+#tabs{position:relative;display:flex;padding:3px;background:var(--surface);border:1px solid var(--line);border-radius:12px}
+#tabs i{position:absolute;inset:3px auto 3px 0;width:var(--w,0);transform:translateX(var(--x,0));background:var(--fg);border-radius:8px;transition:transform .35s var(--ease),width .35s var(--ease)}
+#tabs button{position:relative;flex:1 1 auto;min-height:2.5rem;padding:0 1rem;border:0;border-radius:8px;background:none;font-size:.9375rem;font-weight:500;white-space:nowrap;color:var(--muted);transition:color .2s}
+#tabs [aria-selected=true]{color:var(--bg)}
 .tools{position:relative;grid-column:1/-1;display:flex;gap:.5rem}
-#find,#src{flex:1 1 16rem;height:2.75rem;padding:0 1rem;background:var(--surface);border:1px solid var(--line);border-radius:999px;appearance:none}
+#find,#src{flex:1 1 16rem;height:2.75rem;padding:0 1rem;background:var(--surface);border:1px solid var(--line);border-radius:10px;appearance:none}
 #src{background:var(--bg)}
 ::placeholder{color:var(--muted);opacity:1}
 .tools .btn{background:var(--surface)}
@@ -64,7 +83,7 @@ svg{flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;
 #filter span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 #filter svg,.chev{transition:transform .35s var(--ease)}
 [aria-expanded=true] svg{transform:rotate(180deg)}
-.menu{position:absolute;top:calc(100% + .5rem);right:0;width:min(18rem,100%);max-height:calc(100dvh - 10rem);overflow-y:auto;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:.25rem;box-shadow:0 16px 40px rgb(0 0 0/.28);transform-origin:70% 0;transition:opacity .2s ease,transform .3s var(--ease),visibility .3s}
+.menu{position:absolute;top:calc(100% + .5rem);right:0;width:min(18rem,100%);max-height:calc(100dvh - 10rem);overflow-y:auto;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:.25rem;box-shadow:0 16px 40px rgb(0 0 0/.28);transform-origin:70% 0;transition:opacity .2s ease,transform .3s var(--ease),visibility .3s}
 .menu:not(.open){opacity:0;visibility:hidden;transform:scale(.95)}
 .opt{position:relative;display:flex;align-items:center;min-height:2.75rem;padding:0 .75rem;border-radius:12px;font-size:.9375rem;cursor:pointer}
 .opt input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
@@ -73,19 +92,22 @@ svg{flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;
 .opt:has(:focus-visible){outline:2px solid var(--accent);outline-offset:-2px}
 
 /* What to do now. Gone when nothing waits. */
-#next{display:flex;flex-wrap:wrap;align-items:center;gap:.75rem 1rem;min-height:4.25rem;margin-bottom:1.5rem;padding:.75rem .75rem .75rem 1.25rem;background:var(--surface);border:1px solid var(--line);border-radius:16px}
-#say{flex:1 1 16rem;font-weight:500;overflow-wrap:anywhere}
-.spin{color:var(--accent);animation:spin 1s linear infinite}
-@keyframes spin{to{transform:rotate(1turn)}}
+#next{margin-bottom:1.5rem}
+#next .part{flex:1 1 auto;gap:.75rem;min-height:3.5rem;padding:.75rem 1.25rem}
+#say{font-weight:500;overflow-wrap:anywhere}
+#acts{flex:none;align-items:stretch}
+#acts .btn{min-height:3.5rem;max-width:20rem}
+.spin .b{animation:click 1.1s var(--ease) infinite alternate}
+@keyframes click{0%,20%{transform:translateX(56px)}80%,to{transform:none}}
 
 /* Cards */
-.card{background:var(--surface);border:1px solid var(--line);border-radius:16px;overflow:hidden;transition:height .42s var(--ease),border-color .15s}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:12px;overflow:hidden;transition:height .42s var(--ease),border-color .15s}
 .pad{padding:1.25rem;display:grid;gap:1rem}
 .head{position:relative;padding:1rem 1.25rem}
 .head:active{background:var(--on)}
 h3 button{display:flex;align-items:center;justify-content:space-between;gap:.75rem;width:100%;padding:0;border:0;background:none;font-weight:inherit;text-align:start;outline:0}
 h3 button span{margin-inline-end:auto}
-h3 button::after{content:"";position:absolute;inset:0;border-radius:15px}
+h3 button::after{content:"";position:absolute;inset:0;border-radius:11px}
 h3 button:focus-visible::after{outline:2px solid var(--accent);outline-offset:-3px}
 .chev{color:var(--muted)}
 .pill{flex:none;font-size:.875rem;font-weight:500;font-style:normal;color:var(--good);font-variant-numeric:tabular-nums}.pill.minus{color:var(--bad)}
@@ -111,16 +133,16 @@ h3 button:focus-visible::after{outline:2px solid var(--accent);outline-offset:-3
 #log{display:grid;gap:1rem}#log:not(:empty){margin-top:1.5rem}
 .msg{white-space:pre-wrap;overflow-wrap:anywhere;max-width:68ch}.msg:has(.card){max-width:none}
 .msg .card{margin-top:.75rem}
-.msg.me{justify-self:end;max-width:min(85%,68ch);background:var(--on);border-radius:16px;padding:.5rem 1rem}
+.msg.me{justify-self:end;max-width:min(85%,68ch);background:var(--on);border-radius:12px;padding:.5rem 1rem}
 .field{font-weight:600}
 .tick{display:flex;gap:.75rem;align-items:start;cursor:pointer}
 .tick input{width:1.25rem;height:1.25rem;margin:2px 0 0;flex:none}
-.warn{border:1px solid var(--bad);border-radius:12px;padding:1rem;display:grid;gap:.75rem}
+.warn{border:1px solid var(--bad);border-radius:10px;padding:1rem;display:grid;gap:.75rem}
 pre{margin:0;overflow:auto;font:.8125rem/1.55 var(--mono);scrollbar-width:thin;scrollbar-color:var(--line) transparent}
 pre.diff{max-height:28rem;padding:.75rem 0;border-top:1px solid var(--line)}
 pre.diff i{display:block;font-style:normal;padding:0 1.25rem;width:max-content;min-width:100%}
 pre .a{background:var(--add)}pre .d{background:var(--del)}pre .g{color:var(--muted)}
-pre.out{padding:1rem 1.25rem;white-space:pre-wrap;overflow-wrap:anywhere;max-height:28rem;background:var(--surface);border:1px solid var(--line);border-radius:16px}
+pre.out{padding:1rem 1.25rem;white-space:pre-wrap;overflow-wrap:anywhere;max-height:28rem;background:var(--surface);border:1px solid var(--line);border-radius:12px}
 pre.out.good{color:var(--good)}pre.out.bad{color:var(--bad);border-color:var(--bad)}
 details pre.out{margin-top:.5rem;background:var(--bg);border-radius:12px}
 #res:not(:empty),#pout:not(:empty),#diff:not(:empty){margin-top:.75rem}
@@ -128,40 +150,111 @@ details pre.out{margin-top:.5rem;background:var(--bg);border-radius:12px}
 #adder:not([hidden])~.lib,#found:not(:empty)~.lib{margin-top:2.5rem}
 .lib>.row{min-height:2.75rem;margin-bottom:.5rem}
 
-#code{display:block;width:100%;height:calc(100dvh - 12rem);min-height:20rem;margin-top:.75rem;padding:1rem 1.25rem;background:var(--surface);border:1px solid var(--line);border-radius:16px;font:13px/1.55 var(--mono);white-space:pre;overflow:auto;resize:none;scrollbar-width:thin;scrollbar-color:var(--line) transparent}
+#code{display:block;width:100%;height:calc(100dvh - 12rem);min-height:20rem;margin-top:.75rem;padding:1rem 1.25rem;background:var(--surface);border:1px solid var(--line);border-radius:12px;font:13px/1.55 var(--mono);white-space:pre;overflow:auto;resize:none;scrollbar-width:thin;scrollbar-color:var(--line) transparent}
 #next:not([hidden])~#t-files #code{height:calc(100dvh - 17.75rem)} /* the whole tab fits the window */
 summary{cursor:pointer;color:var(--accent);padding-block:.25rem}
 
-/* Before the mod is open: one short page in the middle of the window */
-body:not(.app) .wrap{max-width:688px;min-height:100dvh;display:grid;align-content:center;padding-block:3rem}
+/* Before the mod is open: the logo large on the left, how it works on the right */
+body:not(.app) .wrap{min-height:100dvh;display:grid;align-content:center;padding-block:3rem}
 body:not(.app) .bar{position:static;display:block;padding:0;margin:0 0 2rem}
 body:not(.app) .bar::before{content:none}
-body:not(.app) h1{font-size:clamp(2.25rem,9vw,3.5rem);line-height:1.05;letter-spacing:-.035em}
+body:not(.app) .bar header{display:block}
+body:not(.app) .logo{width:fit-content;padding:0;background:none;color:var(--fg);margin-bottom:2rem}
+body:not(.app) .logo svg{height:clamp(7rem,22vw,13rem)}
+body:not(.app) h1{font-size:clamp(2.25rem,7vw,3.25rem);line-height:1.05;letter-spacing:-.03em}
 body:not(.app) #next{margin-bottom:2.5rem}
+@media (min-width:860px){
+  body:not(.app) .wrap{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);grid-template-rows:auto auto;column-gap:4rem}
+  body:not(.app) .bar,body:not(.app) #next{grid-column:1}body:not(.app) #next{margin:0;align-self:start}
+  #away{grid-column:2;grid-row:1/3;align-self:center}
+}
+/* While it opens: only the logo, in the middle. lift() then flies it to its place. */
+.boot .wrap{visibility:hidden}
+body.boot .logo{position:fixed;inset:0;margin:auto;width:fit-content;height:fit-content;padding:0;background:none;color:var(--fg);visibility:visible}
+body.boot .logo svg{height:8rem}
 #away ol{list-style:none;counter-reset:s;margin:1rem 0 1.5rem;padding:0}
 #away li{counter-increment:s;display:grid;grid-template-columns:1.5rem 1fr;gap:.75rem;padding-block:1rem;border-top:1px solid var(--line)}
 #away li::before{content:counter(s);font-weight:600;color:var(--accent);font-variant-numeric:tabular-nums}
 #away li p{color:var(--muted)}
 
-@media (hover:hover){.btn:not(:disabled):hover,.card:has(>.head):hover,.pick:not(:disabled):hover{border-color:var(--muted)}#tabs button:hover{color:var(--fg)}.opt:not(:has(:checked)):hover{background:var(--on)}}
+/* Design: the mod's row and panel, drawn the way the mod draws them. --c and --r are one character cell. */
+.app.wide .wrap{max-width:1560px}
+#t-design>.row{margin-bottom:.75rem}
+#dlook{max-width:15rem}#dnew{width:9.5rem}
+.seg{display:flex;padding:3px;background:var(--surface);border:1px solid var(--line);border-radius:10px}
+.seg button{min-height:2.25rem;padding:0 .75rem;border:0;border-radius:7px;background:none;font-size:.875rem;font-weight:500;color:var(--muted)}
+.seg [aria-pressed=true]{background:var(--on);color:var(--fg)}
+.desk{display:grid;grid-template-columns:minmax(0,1fr) 19rem;gap:.75rem;align-items:start}
+.stage{--c:8px;--r:20px;--pg:#262624;--pt:#faf9f5;--pd:#a8a69e;--pl:#45443f;--pb:#30302e;--pon:#faf9f5;--ponx:#1f1e1d;position:relative;display:grid;grid-template-columns:minmax(0,1fr) 352px;min-height:36rem;background:var(--pg);color:var(--pt);border:1px solid var(--line);border-radius:12px;font:14px/20px -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;user-select:none;-webkit-user-select:none;overflow:clip}
+.stage.day{--pg:#fff;--pt:#1f1e1d;--pd:#6b6962;--pl:#dbd9d1;--pb:#f5f4ef;--pon:#1f1e1d;--ponx:#fff}
+.chat{position:sticky;top:5rem;height:calc(100dvh - 11.5rem);min-height:22rem;max-height:100%;display:flex;flex-direction:column;justify-content:flex-end;gap:12px;padding:16px}
+.talk{margin-bottom:auto;color:var(--pd)}.talk b{display:block;width:fit-content;margin:0 0 12px auto;padding:8px 12px;border-radius:12px;background:var(--pb);color:var(--pt);font-weight:400}
+.typebox{padding:14px 16px;min-height:64px;border:1px solid var(--pl);border-radius:16px;background:var(--pb);color:var(--pd)}
+.side{border-left:1px solid var(--pl)}
+.x{position:relative;display:flex;gap:8px;align-items:center}.x.col{flex-direction:column;align-items:stretch}.x.wrapd{flex-wrap:wrap}
+.x .grow{flex:1 1 0;display:flex;align-items:center;gap:8px}
+.x .b{display:inline-block;white-space:nowrap;padding:3px 10px;border:1px solid var(--pl);border-radius:8px;font-weight:500}
+.x .b.main{background:var(--pon);color:var(--ponx);border-color:var(--pon)}
+.x .b.plain{border-color:transparent;padding-inline:4px;color:var(--pd);font-weight:400}
+.x .b.own{border:0;border-radius:0;font-weight:400}
+.x .pair{display:flex;justify-content:space-between;align-items:center;gap:8px}.x .pair>:last-child{flex:none}
+.x .meter{height:6px;background:var(--pl)}.x .meter i{display:block;height:100%;background:#6a9bcc}
+.x .cut{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+[data-i]{cursor:grab;touch-action:none}[data-i].free{position:absolute;z-index:1}[data-i^="row."]{flex:none}[data-i="row.step"]{flex:0 1 auto}
+[data-i]{display:flex;align-items:center;gap:8px}[data-i].col{display:flex}
+.stage :is([data-i],[data-p],[data-w]):hover{outline:1px solid color-mix(in srgb,#8ab82a 60%,transparent);outline-offset:2px}
+.stage :is([data-i],[data-p],[data-w]):has(:is([data-i],[data-p],[data-w]):hover):not(.sel){outline:none}
+.stage .sel,.stage .sel:hover{outline:2px solid #8fc31f!important;outline-offset:2px}
+.stage [contenteditable]{outline:2px solid #8fc31f;outline-offset:2px;cursor:text;user-select:text;-webkit-user-select:text;white-space:pre-wrap}
+.stage .drag{z-index:3;cursor:grabbing;opacity:.9;pointer-events:none}
+.stage.live *{cursor:grabbing}
+.slot{position:absolute;z-index:2;border-radius:3px;background:#8fc31f;opacity:.35;pointer-events:none}
+.slot.near{opacity:1;z-index:4}.slot.near::after{content:"Drop here";position:absolute;left:0;bottom:calc(100% + 4px);padding:2px 8px;border-radius:6px;background:#c6f536;color:#101312;font:500 12px/16px var(--sans);white-space:nowrap}
+.side .slot.near::after{bottom:auto;top:calc(100% + 4px)}
+.guide{position:absolute;z-index:2;background:#e0559a;pointer-events:none}
+.insp{position:sticky;top:5rem;max-height:calc(100dvh - 6rem);overflow-y:auto;scrollbar-width:thin;scrollbar-color:var(--line) transparent;padding:1rem;display:grid;gap:1rem}
+.insp .row{gap:.5rem}.insp .btn{min-height:2.25rem;padding:.25rem .75rem;font-size:.875rem}
+.insp label,.ctl{display:grid;grid-template-columns:5.5rem minmax(0,1fr);align-items:center;gap:.5rem;font-size:.875rem}
+.insp :is(input:not([type=color],[type=range],[type=checkbox]),select,textarea){width:100%;min-height:2.25rem;padding:.25rem .625rem;background:var(--bg);border:1px solid var(--line);border-radius:8px}
+.insp textarea{min-height:4rem;resize:vertical}
+.insp input[type=range]{width:100%}
+.insp hr{width:100%;margin:0;border:0;border-top:1px solid var(--line)}
+.sw{display:flex;flex-wrap:wrap;gap:.25rem}
+.sw button,.sw input{width:1.625rem;height:1.625rem;padding:0;border:1px solid var(--muted);border-radius:6px;cursor:pointer}
+.sw [aria-pressed=true],.sw input.on{outline:2px solid var(--fg);outline-offset:1px}
+.sw .none{background:linear-gradient(to top right,transparent 46%,var(--bad) 46% 54%,transparent 54%)}
+.sw input::-webkit-color-swatch-wrapper{padding:0}.sw input::-webkit-color-swatch{border:0;border-radius:5px}.sw input:not(.on){background:conic-gradient(red,#ff0,lime,cyan,blue,magenta,red)}.sw input:not(.on)::-webkit-color-swatch{opacity:0}
+.list{display:grid}.list div{display:flex;align-items:center;gap:.5rem;min-height:2.25rem}.list button{flex:1;min-height:2.25rem;padding:0 .5rem;border:0;border-radius:8px;background:none;text-align:start;font-size:.875rem}.list button[aria-pressed=true]{background:var(--on)}
+.list input{width:1.125rem;height:1.125rem;margin:0}.list i{width:1.125rem}
+.insp .bad{color:var(--bad);font-size:.875rem;line-height:1.45}
+@media (max-width:1180px){.stage{grid-template-columns:minmax(0,1fr)}.side{border-left:0;border-top:1px solid var(--pl);max-width:353px}.chat{position:relative;top:0;height:20rem;min-height:0}}
+@media (max-width:820px){.desk{grid-template-columns:minmax(0,1fr)}.insp{position:static;max-height:none}}
+
+@media (hover:hover){.btn:not(.main,:disabled):hover{background-color:var(--on)}.btn.plug:not(:disabled,:active):hover{transform:translateX(-1.5px)}.btn:not(:disabled):hover,.card:has(>.head):hover,.pick:not(:disabled):hover{border-color:var(--muted)}#tabs button:not([aria-selected=true]):hover{color:var(--fg)}.opt:not(:has(:checked)):hover{background:var(--on)}}
 @media (max-width:760px){
   .wrap{padding-inline:1rem}
   .app .bar{grid-template-columns:minmax(0,1fr);top:-3.75rem} /* the name scrolls away, the tabs stay */
   .app .bar header{height:3rem}
   #code{height:calc(100dvh - 12rem)}
 }
+@media (max-width:640px){ /* the joint turns: the tab points down */
+  #next{flex-direction:column}
+  #next .part:not(:has(+[hidden]))::after{left:calc(50% - 10px);top:calc(100% - 1px);width:20px;height:15px;border-radius:0 0 10px 10px}
+  #acts .btn{flex:1 1 100%;max-width:none}
+  #acts .plug{padding:1.125rem 1rem .75rem;min-height:4rem;background:radial-gradient(circle at 50% 0,var(--under) 13.5px,transparent 14px) var(--lime)}
+  #acts .plug:active{transform:translateY(-3px)}
+}
 @media (max-width:480px){
   #tabs button{padding:0 .5rem;font-size:.875rem}
-  #acts,#acts .btn{width:100%}#next{padding:1rem}
   .tools{flex-wrap:wrap}#find{flex-basis:100%}#filter,#add{flex:1}
   .end{margin-inline-start:0}
 }
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition-property:opacity,visibility!important}.menu:not(.open),.btn:active{transform:none}.spin{animation:none}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition-property:opacity,visibility!important}.menu:not(.open),.btn:active,.btn.plug:hover{transform:none!important}.spin .b{animation:none}}
 @media (prefers-reduced-transparency:reduce){.bar::before{background:var(--bg);-webkit-backdrop-filter:none;backdrop-filter:none}}
 @media (prefers-contrast:more){.card,.menu,.btn,.pick,#find,#tabs,#next{border-color:var(--fg)}.bar::before{background:var(--bg)}}
-</style></head><body><div class="wrap">
+</style></head><body class="boot"><div class="wrap">
 <div class="bar">
-  <header><h1>Hyper Mode workshop</h1><p class="soft" id="ver"></p></header>
+  <header><span class="logo"><svg class="mark" id="logo" viewBox="32 24 192 208" aria-hidden="true"><path d="M44 24H92A12 12 0 0 1 104 36V104H160A24 24 0 0 1 160 152H104V220A12 12 0 0 1 92 232H44A12 12 0 0 1 32 220V36A12 12 0 0 1 44 24Z"/><path class="b" d="M164 24H212A12 12 0 0 1 224 36V220A12 12 0 0 1 212 232H164A12 12 0 0 1 152 220V166H160A38 38 0 0 0 160 90H152V36A12 12 0 0 1 164 24Z"/></svg></span><h1>Hyper Mode workshop</h1><p class="soft" id="ver"></p></header>
   <div role="tablist" id="tabs" aria-label="Workshop" hidden></div>
   <div class="tools" id="tools" hidden>
     <input id="find" type="search" placeholder="Search skills" aria-label="Search skills" autocomplete="off">
@@ -170,7 +263,7 @@ body:not(.app) #next{margin-bottom:2.5rem}
     <div class="menu" id="menu" role="radiogroup" aria-label="Type"></div>
   </div>
 </div>
-<section id="next" aria-label="Next step"><svg class="spin" id="spin" hidden width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 9 9"/></svg><p id="say" aria-live="polite">Starting…</p><span id="acts" class="row"></span></section>
+<section id="next" class="join" aria-label="Next step"><div class="part"><svg class="mark spin" id="spin" hidden width="20" height="22" viewBox="32 24 192 208" aria-hidden="true"></svg><p id="say" aria-live="polite">Starting…</p></div><span id="acts" class="row" hidden></span></section>
 <main id="away" hidden>
   <h2>How it works</h2>
   <ol>
@@ -191,10 +284,18 @@ body:not(.app) #next{margin-bottom:2.5rem}
     <div class="sec-head"><h2 id="dh">Draft</h2><p class="soft" id="dnone">Same as the installed mod. Changes show here, line by line, before anything is installed.</p></div>
     <div id="inst" class="card pad" hidden>
       <div class="warn" id="prot" hidden><p><b>This touches rules you chose on purpose:</b> <span id="protl"></span>.</p><label class="tick"><input type="checkbox" id="ok"> I have read these changes below and want them.</label></div>
-      <div class="row"><select class="pick" id="bump" aria-label="New version"></select><button class="btn main" id="install">Check and install</button><button class="btn" id="check">Only check</button><span class="row end"><button class="btn" id="undo" hidden>Undo Claude's last change</button><button class="btn" id="drop">Discard the draft</button></span></div>
+      <div class="row"><span class="join"><span class="part"><select class="pick" id="bump" aria-label="New version"></select></span><button class="btn main plug" id="install">Check and install</button></span><button class="btn" id="check">Only check</button><span class="row end"><button class="btn" id="undo" hidden>Undo Claude's last change</button><button class="btn" id="drop">Discard the draft</button></span></div>
     </div>
     <div id="res" role="status"></div><div id="diff" class="stack"></div>
   </section>
+</main>
+<main id="t-design" role="tabpanel" aria-labelledby="b-design" hidden>
+  <p class="empty card" id="dold" hidden>Designing needs Hyper Mode 0.6.0 or later. Update the mod, then open this app again.</p>
+  <div class="row" id="dbar"><span class="join"><span class="part"><select class="pick" id="dlook" aria-label="Look"></select></span><button class="btn main plug" id="dplug"></button></span>
+    <select class="pick" id="dnew" aria-label="New look"><option value="">New look…</option><option value="copy">Copy this look</option><option value="lime">Start from ink and lime</option><option value="own">Start from Claude's own</option></select><button class="btn" id="dundo" aria-label="Undo the last design change">Undo</button><button class="btn" id="dredo" aria-label="Redo the design change">Redo</button>
+    <span class="row end"><select class="pick" id="dstate" aria-label="Moment to show"><option value="next">Claude has a next step</option><option value="you">Waiting for you</option><option value="new">A new chat</option><option value="busy">Claude is working</option></select><span class="seg" id="dday"><button data-day="">Dark</button><button data-day="1">Light</button></span></span></div>
+  <div class="desk" id="ddesk"><div class="stage" id="stage"></div><aside class="card insp" id="insp" aria-label="Selected part"></aside></div>
+  <p class="soft" id="dnote" style="margin-top:.75rem">A close drawing of the row and the panel, not Claude's own window. Spacing and corners can differ a little there.</p>
 </main>
 <main id="t-files" role="tabpanel" aria-labelledby="b-files" hidden>
   <div class="row"><select class="pick" id="file" aria-label="File"></select><select class="pick" id="jump" aria-label="Go to a part"></select><button class="btn" id="reset">Put this file back</button><span class="soft end" id="saved" role="status"></span></div>
@@ -216,7 +317,7 @@ body:not(.app) #next{margin-bottom:2.5rem}
 {
 const $ = id => document.getElementById(id), esc = s => String(s).replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';')
 const TYPES = { ui: 'Web & app UI', brand: 'Brand & logo', motion: 'Motion & video', '3d': '3D & Blender', slides: 'Slides & diagrams' }
-const TABS = { change: 'Change', files: 'Files', skills: 'Design skills', versions: 'Versions' }
+const TABS = { change: 'Change', design: 'Design', files: 'Files', skills: 'Skills', versions: 'Versions' }
 const PJ = '.claude-plugin/plugin.json', T = 'hooks/text.ts'
 // Parts of text.ts the person chose word for word or for safety: [name, start, end]
 const KEEP = [['the closing rules in every chat', 'export const ALWAYS', '].join'], ['Run mode', '\n  run: [', '].join'], ['Clinical', '\n  clinical: [', '].join'], ['the ADHD note', 'const ADHD_CORE', '].join'], ['what an approval covers', 'const ONLY_THAT', 'export const STEPS'], ['what Finish may do', 'const STEP_RULES', 'export const HANDOFF_ASK']]
@@ -224,6 +325,39 @@ const JUMPS = [['Go to a part…', ''], ['Rules in every chat', 'export const AL
 let D, sample, H, LIVE, MODS, WORK, DRAFT, BACK, NOTES
 let live = {}, draft = {}, base = {}, clash = [], st = {}, lib = [], packTo = '', busy = '', ctl, before, talk = [], skillUndo, tab = 'change', kind = '', shown = 60, cols = 1
 const opened = new Set(), shut = new Set() // open skill cards, closed file cards
+
+// ---------- movement ----------
+// Short, and only where something arrives, leaves or is done. Never on typing, searching or arrow keys. Reduced motion keeps the fades only.
+const calm = matchMedia('(prefers-reduced-motion:reduce)'), narrow = matchMedia('(max-width:640px)'), OUT = 'cubic-bezier(.23,1,.32,1)', INOUT = 'cubic-bezier(.77,0,.175,1)'
+const enter = (el, i = 0, x = 0, y = 8, wait = 0) => el.animate([{ opacity: 0, transform: calm.matches ? 'none' : `translate(${x}px,${y}px)` }, { opacity: 1, transform: 'none' }], { duration: 260, delay: wait + Math.min(i, 8) * 35, easing: OUT, fill: 'backwards' })
+// Opening: the white part rises in alone, the lime part drops in alone, they wait side by side, then join.
+function build() {
+  if (calm.matches) return
+  const [a, b] = $('logo').children, o = { duration: 750, fill: 'backwards' }, at = (x, y, offset, easing, opacity = 1) => ({ transform: `translate(${x}px,${y}px)`, opacity, offset, easing })
+  const x = a.animate([at(-44, 170, 0, OUT, 0), at(-44, 0, .36, 'linear'), at(-44, 0, .68, INOUT), at(5, 0, .9, 'ease-out'), at(0, 0, 1)], o)
+  const y = b.animate([at(44, -170, 0, 'linear', 0), at(44, -170, .26, OUT, 0), at(44, 0, .62, 'linear'), at(44, 0, .68, INOUT), at(-5, 0, .9, 'ease-out'), at(0, 0, 1)], o)
+  return Promise.all([x.finished, y.finished])
+}
+// A job is done: the two parts come apart a little and click back.
+function click() {
+  if (!calm.matches) [...$('logo').children].forEach((e, i) => e.animate(['none', `translateX(${i ? 22 : -22}px)`, `translateX(${i ? -4 : 4}px)`, 'none'].map((transform, k) => ({ transform, offset: [0, .35, .75, 1][k] })), { duration: 520, easing: OUT }))
+}
+// Moves the logo from where it is to where it stands after change().
+function fly(change) {
+  const L = $('logo').parentElement, at = () => $('logo').getBoundingClientRect(), a = at(), { color } = getComputedStyle(L); change(); const b = at(), bare = { backgroundColor: 'transparent', color }
+  if (!calm.matches) L.animate([{ transform: `translate(${a.x + a.width / 2 - b.x - b.width / 2}px,${a.y + a.height / 2 - b.y - b.height / 2}px) scale(${a.height / b.height})`, ...bare }, { ...bare, offset: .8 }, {}], { duration: 520, easing: INOUT })
+}
+const parts = m => [...m.querySelectorAll(':scope > :not(.lib), .lib > .row, #list .card, ol > li')].filter(e => e.offsetParent && e.tagName !== 'OL' && e.id !== 'list').map(e => [e, e.getBoundingClientRect()]).filter(([, q]) => q.top < innerHeight).sort(([, p], [, q]) => p.top - q.top || p.left - q.left).map(p => p[0])
+function arrive() { // the page rises once the logo is out of its way; the name comes out from behind the logo as it lands
+  [$('tabs'), $('tools'), $('next'), ...[...document.querySelectorAll('main:not([hidden])')].flatMap(parts)].filter(e => e.offsetParent).forEach((e, i) => enter(e, i, 0, 10, 260))
+  for (const e of [document.querySelector('h1'), $('ver')]) enter(e, 0, -10, 0, 400)
+}
+const built = build()
+async function lift() {
+  await Promise.race([built, new Promise(ok => setTimeout(ok, 2500))]) // joined first, however slow the start; the limit is for a hidden window, where motion stands still
+  if (!document.body.classList.contains('boot')) return
+  fly(() => document.body.classList.remove('boot')); slide(); arrive()
+}
 
 // ---------- disk ----------
 const json = async (p, or) => { try { return JSON.parse(await D.fs.readFile(p, 'utf8')) } catch (e) { if (String(e.message).startsWith('ENOENT')) return or; throw e } }
@@ -277,7 +411,7 @@ async function check() {
   }
   return { ok, text: out.join('\n') }
 }
-const show = (id, r) => { $(id).innerHTML = r ? `<pre class="out ${r.ok ? 'good' : 'bad'}">${esc(r.text)}</pre>` : '' }
+const show = (id, r) => { $(id).innerHTML = r ? `<pre class="out ${r.ok ? 'good' : 'bad'}">${esc(r.text)}</pre>` : ''; if (r) enter($(id).firstChild) }
 const save = async why => { const p = `${BACK}/${version(live)}_${stamp()}.json`; await put(p, JSON.stringify({ version: version(live), at: Date.now(), why, files: live })); return p }
 // Writes a whole set of files over the mod, and puts the old ones back if that fails part-way.
 async function swap(files, why) {
@@ -329,8 +463,8 @@ const tools = [
 let line = Promise.resolve() // tool calls in one round arrive together; edits must not overlap
 const edit = fn => { const r = line.then(() => { if (ctl?.signal.aborted) throw new Error('Stopped'); return fn() }); line = r.catch(() => {}); return r }
 const write = async (p, text) => { await put(DRAFT + '/' + p, text); draft[p] = text; step('Edited ' + p); drawDiff() }
-const step = t => { $('say').textContent = t }
-function bubble(text, me) { const d = document.createElement('div'); d.className = 'msg' + (me ? ' me' : ''); d.textContent = text; $('log').append(d); return d }
+const step = t => { if ($('say').textContent === t) return; $('say').textContent = t; enter($('say'), 0, 0, 5) }
+function bubble(text, me) { const d = document.createElement('div'); d.className = 'msg' + (me ? ' me' : ''); d.textContent = text; $('log').append(d); enter(d); return d }
 const ask = () => job('Claude is working on the draft. This can take a few minutes.', async () => {
   const q = $('ask').value.trim(); if (!q) return
   if (!sample) throw new Error('Claude is not available in this window.')
@@ -358,7 +492,7 @@ TASK: find up to 5 improvements worth making to this mod, the most useful first:
 THE MOD
 ${source(false)}`, { cache: false, modelTier: 'complex', signal: ctl.signal })
     b.textContent = list.length ? 'Pick one to put it in the box:' : 'Nothing worth changing was found.'
-    for (const i of list.slice(0, 5)) { const d = document.createElement('div'); d.className = 'card pad'; d.innerHTML = `<div><h3>${esc(i.title)}</h3><p class="soft">${esc(i.why)}</p></div><div class="row"><button class="btn">Use this</button></div>`; d.querySelector('button').onclick = () => { $('ask').value = String(i.request); remember(); $('ask').focus() }; b.append(d) }
+    for (const i of list.slice(0, 5)) { const d = document.createElement('div'); d.className = 'card pad'; d.innerHTML = `<div><h3>${esc(i.title)}</h3><p class="soft">${esc(i.why)}</p></div><div class="row"><button class="btn">Use this</button></div>`; d.querySelector('button').onclick = () => { $('ask').value = String(i.request); remember(); $('ask').focus() }; b.append(d); enter(d, b.childElementCount) }
   } catch (e) { b.textContent = say(e) }
 })
 const remember = () => { try { localStorage.ask = $('ask').value } catch {} }
@@ -397,7 +531,7 @@ function diff(a, b) {
 function drawDiff() {
   const c = changed(), t = touched()
   $('dh').textContent = c.length ? `What the draft changes: ${c.length} ${c.length === 1 ? 'file' : 'files'}` : 'Draft'
-  $('inst').hidden = !c.length; $('prot').hidden = !t.length; $('protl').textContent = t.join(', ')
+  const first = $('inst').hidden && c.length; $('inst').hidden = !c.length; if (first) enter($('inst')); $('prot').hidden = !t.length; $('protl').textContent = t.join(', ')
   $('dnone').hidden = !!c.length
   $('diff').innerHTML = c.map(p => {
     const l = diff(live[p], draft[p]), n = k => l.filter(x => x[0] === k).length
@@ -436,7 +570,7 @@ const look = () => job('Looking for skills…', async () => {
     d.innerHTML = `<div><h3>${esc(name)}</h3><p class="soft">${esc(about(md) || 'No description given.')}</p></div><details><summary>Read its instructions before you add it</summary><pre class="out">${esc(md)}</pre></details><div class="row"><select class="pick" aria-label="Type">${opts()}</select><button class="btn main">${has ? 'Update' : 'Add'}</button></div>`
     if (has) d.querySelector('select').value = lib.find(s => s.name === name).type
     d.querySelector('button').onclick = () => job(`Copying ${name}…`, async () => { await addSkill(src + (dir && '/' + dir), name, about(md) || name, d.querySelector('select').value); d.textContent = `${name} is in the library.` }, 'found')
-    $('found').append(d)
+    $('found').append(d); enter(d, $('found').childElementCount)
   }
 }, 'found')
 async function addSkill(from, name, text, type) {
@@ -469,6 +603,257 @@ $('list').onclick = e => {
   job('Removing…', async () => { show('found'); const at = `${LIB()}/skills/${n}`, to = `${BACK}/skills/${n}_${stamp()}`; await D.fs.mkdir(BACK + '/skills', { recursive: true }); await D.fs.rename(at, to); await saveLib(lib.filter(s => s.name !== n), () => D.fs.rename(to, at)) }, 'found')
 }
 
+// ---------- design ----------
+// Draws the row and the panel as hooks/row.tsx and hooks/panel.tsx do, from the look being edited. The mod reads that look from LK.
+const LK = 'hooks/looks.ts', OWN = "Claude's own", CW = 8, CH = 20
+const ROWP = { mode: 'Mode button', step: 'Next step', moves: 'Action button', links: 'Links', more: 'Open panel', hide: 'Hide button' }
+const PANP = { mode: 'Mode', design: 'Design', next: 'Next', you: 'For you', left: 'Left', usage: 'Usage', publish: 'Publish', finish: 'Finish', handoff: 'Handoff' }
+const LOCK = { row: ['mode', 'step', 'moves'], panel: ['mode', 'next', 'you'] }
+const PARTS = { row: 'The row', mode: 'Mode button', step: 'Next step text', main: 'Main buttons', button: 'Other buttons', link: 'Links', panel: 'The panel', section: 'Every section', title: 'Section titles', body: 'Normal text', hint: 'Small notes' }
+const BOXED = ['row', 'mode', 'main', 'button', 'panel', 'section'], WORDY = ['mode', 'step', 'main', 'button', 'link', 'title', 'body', 'hint']
+const STEPS = [0, 'xs', 'sm', 'md', 'lg', 'xl'], PX = { 0: 0, xs: 4, sm: 8, md: 12, lg: 16, xl: 24 }, SIZES = { caption: 11, footnote: 12, body: 14, heading: 16, title: 20 }, WEIGHTS = { regular: 400, medium: 500, semibold: 600, bold: 700 }
+// Names that follow Claude's theme: [dark, light], close to what the app paints.
+const HUES = { text: ['#faf9f5', '#1f1e1d'], inactive: ['#a8a69e', '#6b6962'], claude: ['#d97757', '#c6613f'], success: ['#8fb573', '#4e7d3a'], warning: ['#d9a441', '#966014'], error: ['#e5736b', '#b3392f'], suggestion: ['#8fa8f0', '#4a63c8'] }
+const LIME = { parts: { row: { background: '#101312', border: 'round', borderColor: '#303732', padX: 'md', padY: 'sm', gap: 'sm' }, step: { color: '#ffffff', weight: 'medium' }, mode: { background: '#ffffff', color: '#101312', border: 'round', borderColor: '#ffffff', weight: 'semibold' }, main: { background: '#c6f536', color: '#101312', border: 'round', borderColor: '#c6f536', weight: 'semibold' }, button: { background: '#2b322d', color: '#ffffff', border: 'round', borderColor: '#2b322d' }, link: { color: '#a8b1aa' }, panel: { background: '#101312', gap: 'md' }, section: { background: '#191d1b', border: 'round', borderColor: '#303732', padX: 'md', padY: 'md' }, title: { color: '#ffffff' }, body: { color: '#ffffff' }, hint: { color: '#a8b1aa' } } }
+let looks = { [OWN]: {} }, worn = OWN, lname = '', dsel = null, dpast = [], dnext = [], dday = false, dsaved = '', dtimer
+const look0 = () => looks[lname] ?? {}, clone = o => JSON.parse(JSON.stringify(o))
+function readLooks() {
+  const s = draft[LK]; if (s === undefined) return false; if (s === dsaved) return true
+  const cut = k => { const m = `/* ${k} */`, a = s.indexOf(m) + m.length; return JSON.parse(s.slice(a, k === 'looks' ? s.lastIndexOf('/* end */') : s.indexOf('/* end */', a))) }
+  worn = cut('current'); looks = cut('looks'); dsaved = s; if (!(lname in looks)) lname = worn
+  return true
+}
+function writeLooks() {
+  const s = draft[LK], a = s.indexOf('/* current */'), b = s.indexOf('/* end */', a), c = s.indexOf('/* looks */'), safe = o => JSON.stringify(o, null, 2).replace(/\*\//g, '*\\/')
+  draft[LK] = dsaved = `${s.slice(0, a)}/* current */ ${safe(worn)} ${s.slice(b, c)}/* looks */ ${safe(looks)} ${s.slice(s.lastIndexOf('/* end */'))}`
+  before = null; clearTimeout(dtimer); dtimer = setTimeout(() => put(DRAFT + '/' + LK, draft[LK]).then(paint, e => { $('dnote').textContent = 'Not saved: ' + e.message }), 400)
+}
+const snap0 = () => JSON.stringify([looks, worn, lname])
+function change(fn, keep, whole) { // `keep`: one undo step for a whole slide of a control. `whole`: about the looks, not inside one
+  if (busy) return
+  const was = snap0(); if (lname === OWN && !whole) addLook(OWN) // Claude's own stays as it is: the first edit starts a copy
+  fn(look0()); if (snap0() === was) return
+  if (!keep) { dpast.push(was); dnext = []; if (dpast.length > 100) dpast.shift() }
+  writeLooks(); drawDesign()
+}
+const freeName = n => { let k = n, i = 2; while (k in looks) k = `${n} ${i++}`; return k }
+function addLook(from) { const n = freeName(from === OWN ? 'My look' : from); looks[n] = clone(looks[from] ?? {}); if (worn === lname && from === OWN) worn = n; lname = n }
+const back = (a, b) => { if (!a.length || busy) return; b.push(snap0()); [looks, worn, lname] = JSON.parse(a.pop()); writeLooks(); drawDesign() }
+// The mod's fixed words, read from the draft so that they match it.
+const fixed = (start, or) => { const s = draft[T] ?? '', i = s.indexOf(start[0]), m = i < 0 ? null : new RegExp(start[1] + "'((?:[^'\\\\]|\\\\.)*)'").exec(s.slice(i)); return m ? m[1].replace(/\\(.)/g, '$1') : or }
+
+const swap1 = t => look0().words?.[t]?.trim() || t
+const W = (t, tail = '') => `<span data-w="${esc(t)}">${esc(swap1(t))}</span>${esc(tail)}`
+const sty = p => look0().parts?.[p] ?? {}
+const col = c => c in HUES ? HUES[c][+dday] : c
+function css(p, as = sty(p)) {
+  const s = as, o = []
+  if (s.background) o.push('background:' + col(s.background)); if (s.border) o.push(`border:1px solid ${s.borderColor ? col(s.borderColor) : 'var(--pl)'}`, `border-radius:${s.border === 'round' ? 8 : 0}px`)
+  if (s.padX !== undefined) o.push(`padding-inline:${PX[s.padX]}px`); if (s.padY !== undefined) o.push(`padding-block:${PX[s.padY]}px`); if (s.gap !== undefined) o.push(`gap:${PX[s.gap]}px`)
+  if (s.color) o.push('color:' + col(s.color)); if (s.size) o.push(`font-size:${SIZES[s.size]}px`, 'line-height:1.4'); if (s.weight) o.push('font-weight:' + WEIGHTS[s.weight]); if (s.mono) o.push('font-family:var(--mono)')
+  return esc(o.join(';'))
+}
+const B = (html, main, part = main ? 'main' : 'button') => { const s = part === 'mode' ? { ...sty('button'), ...sty('mode') } : sty(part), own = Object.keys(s).length; return `<span class="b${own ? ' own' : main ? ' main' : ''}" data-p="${part}" style="${own ? css(part, { padX: 'sm', padY: 'xs', ...s }) : ''}">${html}</span>` }
+const plain = html => `<span class="b plain" data-p="link" style="${css('link')}">${html}</span>`
+const arrange = (all, order = [], hidden = [], lock = []) => { const k = order.filter((p, i) => all.includes(p) && order.indexOf(p) === i); return [...k, ...all.filter(p => !k.includes(p))].filter(p => lock.includes(p) || !hidden.includes(p)) }
+const orderOf = a => arrange(Object.keys(a === 'row' ? ROWP : PANP), look0()[a], look0()[a + 'Hidden'], LOCK[a])
+const colsOf = a => Math.floor($(a === 'row' ? 'prow' : 'ppanel').clientWidth / CW)
+const item = (a, i, html, cls = '', at) => `<div data-i="${a}.${i}" class="${cls}${at ? ' free' : ''}" style="${at ? `left:${at.x * CW}px;top:${at.y * CH}px;${a === 'panel' || i === 'step' ? `width:${at.w * CW}px;` : ''}` : ''}${a === 'panel' ? 'gap:4px;' + css('section') : ''}">${html}</div>`
+function drawRowP() {
+  const m = $('dstate').value, L = look0(), modes = ['Off', 'Plan', 'Run', 'Check'].map((n, i) => B(W(n), i === 0)).join('') + ['Clinical', 'Design', 'ADHD'].map(n => B(W(n, n === 'ADHD' ? ': on' : ': off'), n === 'ADHD')).join('')
+  if (m === 'new') return [`<div class="grow wrapd x">${modes}</div>${plain('⋯')}${plain('✕')}`, '']
+  const yours = m === 'you', step = (t, c) => `<span data-p="step" style="${c ? 'color:' + col('warning') + ';' : ''}${css('step')}" class="${yours ? '' : 'cut'}">${t}</span>`
+  const html = {
+    mode: B(W('Plan', ' ▾'), false, 'mode'), step: m === 'busy' ? '' : yours ? step('You: pick a colour', 1) : step('Fix the menu on small screens'),
+    moves: m === 'busy' ? '' : yours ? B('Blue', true) + B('Green') : B(W('Do it'), true), links: plain('2 left'), more: plain('⋯'), hide: plain('✕'),
+  }
+  const shown = orderOf('row').filter(p => html[p]), at = spots('row', shown), flow = shown.filter(p => !at[p]), k = orderOf('row').filter(p => !at[p]).indexOf('step') + 1, left = orderOf('row').filter(p => !at[p]).slice(0, k)
+  return [`<div class="grow">${flow.filter(p => left.includes(p)).map(p => item('row', p, html[p])).join('')}</div>${flow.filter(p => !left.includes(p)).map(p => item('row', p, html[p])).join('')}${shown.filter(p => at[p]).map(p => item('row', p, html[p], '', at[p])).join('')}`, room(at)]
+}
+function spots(a, shown) { const at = look0()[a + 'At'] ?? {}, o = {}, n = colsOf(a); for (const p of shown) if (at[p]) { if (at[p].x + at[p].w > n) return {}; o[p] = at[p] } return o }
+const room = at => { const v = Object.values(at); return v.length ? `align-items:flex-start;min-height:${Math.ceil(Math.max(...v.map(s => s.y + s.h))) * CH}px;` : '' }
+function drawPanelP() {
+  const m = $('dstate').value, hint = t => `<span data-p="hint" style="color:${col('inactive')};font-size:12px;line-height:16px;${css('hint')}">${W(t)}</span>`, pair = (a, b) => `<div class="pair"><div>${a}</div><div>${b}</div></div>`, wrap = h => `<div class="x wrapd">${h}</div>`
+  const body = (t, dim) => `<span data-p="body" style="${dim ? sty('body').color ? 'opacity:.65;' : 'color:var(--pd);' : ''}${css('body')}">${t}</span>`
+  const sec = (t, tail, body) => `<span data-p="title" style="font-weight:600;${css('title')}">${W(t, tail)}</span>${body}`, sw = (n, on) => B(W(n, on ? ': on' : ': off'), on), use = (n, v) => pair(body(n), body(v + '%', 1)) + `<div class="meter"><i style="width:${v}%"></i></div>`
+  const html = {
+    mode: sec('Mode', '', wrap(['Off', 'Plan', 'Run', 'Check'].map(n => B(W(n), n === 'Plan')).join('')) + hint(fixed(['MODE_HINTS', 'plan: '], 'Asks all its questions first, then waits for your OK.')) + pair(hint(fixed(['const CLINICAL_HINT', '= '], 'Every fact cited.')), sw('Clinical')) + pair(hint(fixed(['const ADHD_HINT', '= '], 'Short replies.')), sw('ADHD', true))),
+    design: sec('Design', '', pair(hint(fixed(['const DESIGN_HINT', '= '], 'Claude picks from your design skills.')), sw('Design'))),
+    next: m === 'new' ? '' : sec('Next', '', m === 'busy' ? body('Claude is working.', 1) : `${body(m === 'you' ? 'You: pick a colour' : 'Fix the menu on small screens')}<div class="x wrapd" style="justify-content:flex-end">${m === 'you' ? B('Blue', true) + B('Green') : B(W('Do it'), true)}</div>`),
+    you: m === 'next' ? sec('For you', '', body('• Send the new logo file')) : '', left: m === 'new' ? '' : sec('Left', ' (2)', body('• Write the tests') + body('• Update the page')),
+    usage: sec('Usage', '', use('5-hour limit', 42) + use('Weekly limit', 18)), publish: sec('Publish', '', body('my-site <span style="opacity:.65">main</span>') + '<span style="color:' + col('success') + '">Everything is pushed.</span>'),
+    finish: sec('Finish', '', wrap(['Commit', 'Merge', 'Push', 'Release', 'Tidy up'].map(n => B('☐ ' + W(n))).join('')) + hint('Tick what Claude may do. It then does all of it and reports once.')),
+    handoff: sec('Handoff', '', pair(hint('Save where you are for the next chat in this folder.'), B(W('Save')))),
+  }
+  const shown = orderOf('panel').filter(p => html[p]), at = spots('panel', shown)
+  return [shown.map(p => item('panel', p, html[p], 'x col', at[p])).join(''), room(at).replace('align-items:flex-start;', '')]
+}
+function drawDesign() {
+  const ok = readLooks(); $('dold').hidden = ok; for (const i of ['dbar', 'ddesk', 'dnote']) $(i).hidden = !ok
+  if (!ok || tab !== 'design' || $('stage').matches('.live,:has([contenteditable])')) return // never under a drag or a word being typed
+  const c = changed().length
+  $('dlook').innerHTML = Object.keys(looks).map(n => `<option value="${esc(n)}">${esc(n)}${n === worn ? ' (in use)' : ''}</option>`).join(''); $('dlook').value = lname
+  $('dplug').textContent = lname !== worn ? 'Use this look' : 'Review and install'; $('dplug').hidden = lname === worn && !c
+  $('dundo').disabled = !dpast.length || !!busy; $('dredo').disabled = !dnext.length || !!busy
+  for (const b of $('dday').children) b.setAttribute('aria-pressed', !!b.dataset.day === dday)
+  $('stage').classList.toggle('day', dday)
+  if (!$('prow')) $('stage').innerHTML = `<div class="chat"><div class="talk"><b>Make the menu work on my phone</b>Done. The menu now opens with one tap.</div><div id="prow" class="x" data-p="row"></div><div class="typebox">Reply to Claude…</div></div><div class="side"><div id="ppanel" class="x col" data-p="panel"></div></div>`
+  const put1 = (id, lead, p, [html, room]) => { $(id).setAttribute('style', lead + css2(p) + room); $(id).innerHTML = html }
+  $('prow').setAttribute('style', css2('row')); $('ppanel').setAttribute('style', 'padding:8px;gap:16px;' + css2('panel')) // the spots are measured against these
+  put1('prow', '', 'row', drawRowP()); put1('ppanel', 'padding:8px;gap:16px;', 'panel', drawPanelP())
+  for (const e of $('stage').querySelectorAll('[data-i],[data-p],[data-w]')) e.classList.toggle('sel', isSel(e))
+  drawInsp()
+}
+const css2 = p => { const d = document.createElement('i'); d.innerHTML = css(p); return d.textContent + ';' }
+const isSel = e => !!dsel && (dsel.w ? e.dataset.w === dsel.w && e.closest('[data-i]')?.dataset.i === dsel.i : dsel.p && dsel.p !== 'section' ? e.dataset.p === dsel.p && (dsel.p === 'row' || dsel.p === 'panel' || (e.closest('[data-i]')?.dataset.i === dsel.i && !e.parentElement.closest(`[data-p="${dsel.p}"]`))) : e.dataset.i === dsel.i)
+
+// ----- the selected part -----
+const lum = h => { const v = [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16) / 255).map(x => x <= .03928 ? x / 12.92 : ((x + .055) / 1.055) ** 2.4); return .2126 * v[0] + .7152 * v[1] + .0722 * v[2] }
+const ratio = (a, b) => { const [x, y] = [lum(a), lum(b)].sort((p, q) => q - p); return (x + .05) / (y + .05) }
+const ON = { row: ['step', 'link'], panel: ['title', 'body', 'hint'], section: ['title', 'body', 'hint'] } // the words that stand on it
+function hardToRead(p) { // in which of Claude's two modes the words would be hard to read
+  const inRow = ['row', 'mode', 'step', 'link'].includes(p), under = [p, ...(['title', 'body', 'hint'].includes(p) ? ['section'] : []), ...(inRow ? ['row'] : p === 'panel' ? [] : ['panel'])].map(k => sty(k).background).find(Boolean), fg = sty(p).color ?? (p === 'hint' || p === 'link' ? 'inactive' : 'text')
+  if (!under && !sty(p).color) return []
+  return [0, 1].filter(d => { const c = x => x in HUES ? HUES[x][d] : x; return ratio(c(fg), under ? c(under) : d ? '#ffffff' : '#262624') < 4.5 }).map(d => d ? 'light' : 'dark')
+}
+function swatches(k, v) {
+  const raw = v && !(v in HUES)
+  return `<div class="sw" role="group" aria-label="${k}"><button class="none" data-c="${k}" data-v="" aria-pressed="${!v}" title="Claude's own" aria-label="Claude's own"></button>${Object.entries(HUES).map(([n, h]) => `<button data-c="${k}" data-v="${n}" style="background:${h[+dday]}" aria-pressed="${v === n}" title="${n}, follows light and dark" aria-label="${n}"></button>`).join('')}<input type="color" data-c="${k}" value="${raw ? esc(v) : '#c6f536'}" class="${raw ? 'on' : ''}" title="Any color" aria-label="Any color"></div>`
+}
+function drawInsp() {
+  const s = dsel, box = $('insp'), act0 = document.activeElement, was = box.contains(act0) ? act0.dataset.k ?? act0.dataset.c : null; if (was && /^(INPUT|TEXTAREA)$/.test(act0.tagName) && drawInsp.live) return
+  const o = [], [a, i] = (s?.i ?? '').split('.'), p = s?.p, v = p ? sty(p) : {}
+  if (!s) o.push(`<div><h3>${esc(lname)}</h3><p class="soft">Click a part to change it. Drag it anywhere; the green bars are suggested places. Double-click words to rewrite them.</p></div>`)
+  else o.push(`<h3>${esc(p ? PARTS[p] : a === 'row' ? ROWP[i] : PANP[i])}</h3>`)
+  if (s?.w) o.push(`<div class="stack"><label>Text<textarea data-k="word" maxlength="160">${esc(swap1(s.w))}</textarea></label>${swap1(s.w) !== s.w ? '<div class="row"><button class="btn" data-a="word0">Put the usual words back</button></div>' : ''}</div>`)
+  if (p) {
+    const r = (k, t) => `<label>${t}<input type="range" min="0" max="5" data-k="${k}" value="${Math.max(0, STEPS.indexOf(v[k] ?? (k === 'gap' ? 'sm' : !['mode', 'main', 'button'].includes(p) ? 0 : k === 'padX' ? 'sm' : 'xs')))}"></label>`, sel = (k, t, m) => `<label>${t}<select data-k="${k}"><option value="">Claude's own</option>${m.map(([x, y]) => `<option value="${x}"${v[k] === x ? ' selected' : ''}>${y}</option>`).join('')}</select></label>`, on = ON[p]?.find(k => hardToRead(k).length), bad = WORDY.includes(p) ? hardToRead(p) : on ? hardToRead(on) : []
+    if (WORDY.includes(p)) o.push(`<div class="ctl">Text color${swatches('color', v.color)}</div>`)
+    if (BOXED.includes(p)) o.push(`<div class="ctl">Background${swatches('background', v.background)}</div>`)
+    if (bad.length) o.push(`<p class="bad">${on ? `&quot;${PARTS[on]}&quot; is hard` : 'Hard'} to read in Claude's ${bad.join(' and ')} mode. ${on ? 'Click those words and give them a color too.' : 'Pick a stronger contrast, or a color that follows light and dark.'}</p>`)
+    if (BOXED.includes(p)) o.push(sel('border', 'Border', [['round', 'Round corners'], ['single', 'Square corners']]), v.border ? `<div class="ctl">Border color${swatches('borderColor', v.borderColor)}</div>` : '', r('padX', 'Side space'), r('padY', 'Top space'), ['row', 'panel', 'section'].includes(p) ? r('gap', 'Gap') : '')
+    if (WORDY.includes(p)) o.push(sel('size', 'Size', [['caption', 'Smallest'], ['footnote', 'Small'], ['body', 'Normal'], ['heading', 'Large'], ['title', 'Largest']]), sel('weight', 'Weight', [['regular', 'Regular'], ['medium', 'Medium'], ['semibold', 'Semibold'], ['bold', 'Bold']]), `<label>Code font<input type="checkbox" data-k="mono"${v.mono ? ' checked' : ''} style="width:1.125rem;height:1.125rem"></label>`)
+    if (Object.keys(v).length) o.push('<div class="row"><button class="btn" data-a="part0">Reset this style</button></div>')
+  }
+  if (i) {
+    const at = look0()[a + 'At']?.[i], n = (k, t) => `<label>${t}<input inputmode="decimal" data-k="at.${k}" value="${at[k]}"></label>`
+    o.push('<hr>')
+    if (at) {
+      const over = overlaps(a, i), need = Math.ceil(at.x + at.w)
+      o.push(n('x', 'From left') + n('y', 'From top') + (a === 'panel' || i === 'step' ? n('w', 'Width') : ''), over ? `<p class="bad">It overlaps ${esc(over)}.</p>` : '', need > colsOf(a) ? `<p class="bad">It does not fit at this width, so every part is back in line.</p>` : `<p class="soft">In a window too narrow for this spot, on a phone or in VS Code, it goes back in line.</p>`, '<div class="row"><button class="btn" data-a="line">Put it back in line</button></div>')
+    } else o.push(`<div class="row"><button class="btn" data-a="up">${a === 'row' ? 'Move left' : 'Move up'}</button><button class="btn" data-a="down">${a === 'row' ? 'Move right' : 'Move down'}</button></div>`)
+  }
+  o.push('<hr>', ...['row', 'panel'].map(k => `<div><p class="kind">${k === 'row' ? 'Row above the message box' : 'Side panel'}</p><div class="list"><div><i></i><button data-pick="${k}" aria-pressed="${p === k}">${PARTS[k]}</button></div>${arrange(Object.keys(k === 'row' ? ROWP : PANP), look0()[k]).map(x => `<div>${LOCK[k].includes(x) ? '<i title="Always shown"></i>' : `<input type="checkbox" data-show="${k}.${x}" aria-label="Show ${(k === 'row' ? ROWP : PANP)[x]}"${look0()[k + 'Hidden']?.includes(x) ? '' : ' checked'}>`}<button data-pick="${k}.${x}" aria-pressed="${s?.i === `${k}.${x}`}">${(k === 'row' ? ROWP : PANP)[x]}</button></div>`).join('')}</div></div>`))
+  if (lname !== OWN) o.push('<hr>', `<label>Look name<input data-k="name" maxlength="24" value="${esc(lname)}"></label><div class="row"><button class="btn" data-a="delete">Delete this look</button></div>`)
+  box.innerHTML = o.join('')
+  if (was) box.querySelector(`[data-k="${was}"],[data-c="${was}"]`)?.focus()
+}
+function overlaps(a, i) {
+  const all = [...$('stage').querySelectorAll(`[data-i^="${a}."]`)], me = all.find(e => e.dataset.i === `${a}.${i}`)?.getBoundingClientRect(); if (!me) return ''
+  const hit = all.find(e => { const r = e.getBoundingClientRect(); return e.dataset.i !== `${a}.${i}` && r.width && Math.min(r.right, me.right) - Math.max(r.left, me.left) > 2 && Math.min(r.bottom, me.bottom) - Math.max(r.top, me.top) > 2 })
+  return hit ? '"' + (a === 'row' ? ROWP : PANP)[hit.dataset.i.split('.')[1]] + '"' : ''
+}
+const PARTOF = { 'row.mode': 'mode', 'row.step': 'step', 'row.moves': 'main', 'row.links': 'link' }
+const pick = (i, p, w) => { dsel = i || p ? { i, p: p ?? (i ? PARTOF[i] ?? (i.startsWith('panel.') ? 'section' : undefined) : undefined), w } : null; drawDesign() }
+const setStyle = (L, p, k, v) => { const s = ((L.parts ??= {})[p] ??= {}); if (v === '' || v === undefined || v === false) delete s[k]; else s[k] = v; if (!Object.keys(s).length) delete L.parts[p] }
+const setWord = (L, w, t) => { t = t.replace(/\s+/g, ' ').trim(); if (!t || t === w) { if (L.words) delete L.words[w] } else (L.words ??= {})[w] = t }
+const place = (L, a, i, to) => { const o = arrange(Object.keys(a === 'row' ? ROWP : PANP), L[a]).filter(x => x !== i); o.splice(to === undefined ? o.length : o.indexOf(to) < 0 ? o.length : o.indexOf(to), 0, i); L[a] = o; if (L[a + 'At']) delete L[a + 'At'][i] }
+$('insp').oninput = e => {
+  const k = e.target.dataset.k ?? '', c = e.target.dataset.c, v = e.target.value, [a, i] = (dsel?.i ?? '').split('.'), first = drawInsp.live !== e.target; if (k === 'name' || e.target.dataset.show) return
+  drawInsp.live = e.target
+  change(L => {
+    if (c) setStyle(L, dsel.p, c, v)
+    else if (k === 'word') setWord(L, dsel.w, v)
+    else if (k.startsWith('at.')) { const n = Math.min(200, Math.max(k === 'at.w' ? 2 : 0, +v || 0)); L[a + 'At'][i][k.slice(3)] = n }
+    else if (k === 'mono') setStyle(L, dsel.p, k, e.target.checked)
+    else setStyle(L, dsel.p, k, e.target.type === 'range' ? STEPS[v] : v)
+  }, !first)
+}
+$('insp').onchange = e => {
+  drawInsp.live = null; const t = e.target
+  if (t.dataset.show) { const [a, i] = t.dataset.show.split('.'); change(L => { const h = new Set(L[a + 'Hidden']); h[t.checked ? 'delete' : 'add'](i); L[a + 'Hidden'] = [...h] }) }
+  else if (t.dataset.k === 'name') { const n = t.value.replace(/\s+/g, ' ').trim(); if (n && n !== lname && !(n in looks) && !n.startsWith('__')) change(() => { looks = Object.fromEntries(Object.entries(looks).map(([k, v]) => [k === lname ? n : k, v])); if (worn === lname) worn = n; lname = n }, false, true); else drawDesign() }
+  else drawDesign()
+}
+$('insp').onclick = e => {
+  const b = e.target.closest('button'); if (!b) return
+  const [a, i] = (dsel?.i ?? '').split('.'), d = b.dataset
+  if (d.pick) { const [x, y] = d.pick.split('.'); return pick(y ? d.pick : '', y ? undefined : x) }
+  if (d.v !== undefined) return change(L => setStyle(L, dsel.p, d.c, d.v))
+  if (d.a === 'word0') change(L => setWord(L, dsel.w, '')); else if (d.a === 'part0') change(L => { delete L.parts[dsel.p] }); else if (d.a === 'line') change(L => { delete L[a + 'At'][i] })
+  else if (d.a === 'up' || d.a === 'down') step1(a, i, d.a === 'up' ? -1 : 1)
+  else if (d.a === 'delete' && sure(b, 'Really delete?')) change(() => { delete looks[lname]; if (worn === lname) worn = OWN in looks ? OWN : Object.keys(looks)[0]; lname = worn; dsel = null }, false, true)
+}
+function step1(a, i, d) { const o = orderOf(a), k = o.indexOf(i) + d; if (k < 0 || k >= o.length) return; change(L => place(L, a, i, d < 0 ? o[k] : o[k + 1])) }
+
+// ----- words, edited where they stand -----
+function rewrite(el) {
+  const w = el.dataset.w; el.contentEditable = 'plaintext-only'; el.focus(); getSelection().selectAllChildren(el); let done = false
+  const end = keep => { if (done) return; done = true; const t = el.textContent; el.removeAttribute('contenteditable'); if (keep) change(L => setWord(L, w, t.slice(0, 160))); drawDesign() }
+  el.onblur = () => end(true); el.onkeydown = e => { e.stopPropagation(); if (e.key === 'Enter') { e.preventDefault(); end(true) } else if (e.key === 'Escape') end(false) }
+}
+let tap = { at: 0 } // a press redraws the part, so the browser never sees a double click: two presses on one word are counted here
+
+// ----- drag: drop on a suggested place, or anywhere -----
+$('stage').onpointerdown = e => {
+  if (e.button || busy || e.target.closest('[contenteditable]')) return
+  const el = e.target.closest('[data-i]'), hit = e.target.closest('[data-p]'), w = e.target.closest('[data-w]')?.dataset.w
+  const choose = () => {
+    const two = w && tap.w === w && tap.i === el?.dataset.i && e.timeStamp - tap.at < 450; tap = { w, i: el?.dataset.i, at: e.timeStamp }
+    pick(el?.dataset.i ?? '', hit && (!el || el.contains(hit)) ? hit.dataset.p : undefined, w)
+    const t = two && document.elementFromPoint(x0, y0)?.closest('#stage [data-w]'); if (t) rewrite(t)
+  }
+  const x0 = e.clientX, y0 = e.clientY; if (!el) { if (hit) choose(); else pick(); return }
+  const [a, i] = el.dataset.i.split('.'), area = $(a === 'row' ? 'prow' : 'ppanel'); let d = null
+  const start = () => {
+    const A = area.getBoundingClientRect(), r = el.getBoundingClientRect(), others = [...area.querySelectorAll('[data-i]')].filter(n => n !== el), flow = others.filter(n => !n.classList.contains('free')), bars = [], row = a === 'row'
+    const R = flow.map(n => [n.dataset.i.split('.')[1], n.getBoundingClientRect()]).filter(([, q]) => q.width)
+    const bar = (to, x, y, h) => { const b = document.createElement('i'); b.className = 'slot'; b.style.cssText = `left:${x - A.left - area.clientLeft - (row ? 2 : 0)}px;top:${y - A.top - area.clientTop - (row ? 0 : 2)}px;width:${row ? 4 : h}px;height:${row ? h : 4}px`; bars.push({ b, to, x, y }); area.append(b) }
+    R.forEach(([to, q], k) => { const pq = R[k - 1]?.[1]; row ? bar(to, pq ? Math.max((pq.right + q.left) / 2, q.left - 6) : q.left - 4, q.top - 2, q.height + 4) : bar(to, q.left, pq ? (pq.bottom + q.top) / 2 : q.top - 5, q.width) })
+    const z = R.at(-1)?.[1]; if (z) row ? bar(undefined, z.right + 4, z.top - 2, z.height + 4) : bar(undefined, z.left, z.bottom + 6, z.width)
+    const g = ['x', 'y'].map(k => { const n = document.createElement('i'); n.className = 'guide'; n.hidden = true; area.append(n); return n })
+    el.classList.add('drag'); $('stage').classList.add('live'); d = { A, r, others: others.map(n => n.getBoundingClientRect()).filter(q => q.width), bars, g, near: null, x: r.left, y: r.top }
+  }
+  const move = ev => {
+    if (!d) { if (Math.hypot(ev.clientX - x0, ev.clientY - y0) < 5) return; start() }
+    const { A, r, bars, g, others } = d, row = a === 'row', free = !ev.altKey; let x = r.left + ev.clientX - x0, y = r.top + ev.clientY - y0
+    x = Math.max(A.left, Math.min(x, A.right - Math.min(r.width, A.width))); y = Math.max(A.top, Math.min(y, row ? A.top + 9 * CH - r.height : A.bottom + 6 * CH))
+    const far = b => row ? (Math.abs(ev.clientY - b.y - r.height / 2) < 28 ? Math.abs(ev.clientX - b.x) : 1e9) : (Math.abs(x - A.left) < 32 ? Math.abs(ev.clientY - b.y) : 1e9)
+    d.near = free ? bars.map(b => [far(b), b]).filter(([n]) => n < (row ? 26 : 22)).sort((p, q) => p[0] - q[0])[0]?.[1] ?? null : null
+    for (const b of bars) b.b.classList.toggle('near', b === d.near)
+    g[0].hidden = g[1].hidden = true
+    if (free && !d.near) { // line up with an edge or a middle nearby
+      const line = (k, v, size, A0, A1, q0, q1) => { let best = [6]; for (const q of [A, ...others]) for (const t of [q[q0], (q[q0] + q[q1]) / 2, q[q1]]) for (const o of [0, size / 2, size]) { const n = Math.abs(v + o - t); if (n < best[0]) best = [n, t - o, t] } if (best.length < 2) return v; g[k].hidden = false; g[k].style.cssText = k ? `top:${best[2] - A.top - area.clientTop}px;left:0;right:0;height:1px` : `left:${best[2] - A.left - area.clientLeft}px;top:0;bottom:0;width:1px`; return best[1] }
+      x = line(0, x, r.width, A.left, A.right, 'left', 'right'); y = line(1, y, r.height, A.top, A.bottom, 'top', 'bottom')
+    }
+    d.x = x; d.y = y; el.style.transform = `translate(${x - r.left}px,${y - r.top}px)`
+  }
+  const stop = keep => {
+    removeEventListener('pointermove', move); removeEventListener('pointerup', up); removeEventListener('pointercancel', no); removeEventListener('keydown', esc1, true)
+    if (!d) { if (keep) choose(); return }
+    $('stage').classList.remove('live'); const { A, near, x, y, r } = d, to = near?.to, half = v => Math.max(0, Math.round(v * 2) / 2)
+    dsel = { i: el.dataset.i, p: PARTOF[el.dataset.i] ?? (a === 'panel' ? 'section' : undefined) }; if (!keep) return drawDesign()
+    change(L => { if (near) place(L, a, i, to); else (L[a + 'At'] ??= {})[i] = { x: Math.round((x - A.left - area.clientLeft) / CW * 4) / 4, y: Math.round((y - A.top - area.clientTop) / CH * 4) / 4, w: Math.ceil(r.width / CW), h: half(r.height / CH + .24) } }); drawDesign()
+    const n = $('stage').querySelector(`[data-i="${a}.${i}"]`), q = n?.getBoundingClientRect(); if (q && !calm.matches) n.animate([{ transform: `translate(${x - q.left}px,${y - q.top}px)` }, { transform: 'none' }], { duration: 200, easing: OUT }) // it settles into its place
+  }
+  const up = () => stop(true), no = () => stop(false), esc1 = ev => { if (ev.key === 'Escape') { ev.preventDefault(); stop(false) } }
+  addEventListener('pointermove', move); addEventListener('pointerup', up); addEventListener('pointercancel', no); addEventListener('keydown', esc1, true)
+}
+document.addEventListener('keydown', e => {
+  if (tab !== 'design' || /^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName) || e.target.isContentEditable) return
+  const z = e.key.toLowerCase(), [a, i] = (dsel?.i ?? '').split('.'), v = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[e.key]
+  if ((e.ctrlKey || e.metaKey) && (z === 'z' || z === 'y')) { e.preventDefault(); z === 'y' || e.shiftKey ? back(dnext, dpast) : back(dpast, dnext) }
+  else if (e.key === 'Escape') pick()
+  else if (v && i && !e.target.closest('[role=tablist]')) { e.preventDefault(); if (look0()[a + 'At']?.[i]) change(L => { const s = L[a + 'At'][i]; s.x = Math.max(0, s.x + v[0] / 2); s.y = Math.max(0, s.y + v[1] / 4) }); else step1(a, i, v[0] + v[1]) }
+})
+$('dlook').onchange = e => { lname = e.target.value; dsel = null; drawDesign() }
+$('dplug').onclick = () => { if (lname !== worn) change(() => { worn = lname }, false, true); else { go('change'); $('review').scrollIntoView() } }
+$('dnew').onchange = e => { const v = e.target.value; e.target.selectedIndex = 0; dsel = null; change(() => { if (v === 'copy') addLook(lname); else { const n = freeName(v === 'lime' ? 'Ink and lime' : 'My look'); looks[n] = v === 'lime' ? clone(LIME) : {}; lname = n } }, false, true); drawDesign() }
+$('dundo').onclick = () => back(dpast, dnext); $('dredo').onclick = () => back(dnext, dpast)
+$('dstate').onchange = () => { dsel = null; drawDesign() }
+$('dday').onclick = e => { const b = e.target.closest('button'); if (b) { dday = !!b.dataset.day; drawDesign() } }
+addEventListener('resize', () => { if (H && tab === 'design') drawDesign() })
+
 // ---------- versions ----------
 async function drawBacks() {
   const names = await D.fs.exists(BACK) ? (await D.fs.readdir(BACK)).filter(e => /^\d+\.\d+\.\d+_.*\.json$/.test(e.name)).map(e => e.name).sort((a, b) => b.split('_').slice(1).join().localeCompare(a.split('_').slice(1).join())) : []
@@ -482,17 +867,25 @@ $('backs').onclick = e => {
 const pack = () => job('Building the cloud copy. This can take a few minutes.', async () => {
   const r = await D.childProcess.exec('python pack-hyper-mode.py', { cwd: MODS, timeout: 900000 })
   show('pout', { ok: r.code === 0, text: (r.stdout + r.stderr).trim() })
-  if (r.code === 0) { st.packed = version(live); st.upload = version(live); await keep() }
+  if (r.code === 0) { st.packed = version(live); st.upload = version(live); await keep(); click() }
 }, 'pout')
 
 // ---------- screen ----------
-function act(list) { $('acts').textContent = ''; for (const [t, fn] of list) { const b = document.createElement('button'); b.className = 'btn' + ($('acts').childElementCount ? '' : ' main'); b.textContent = t; b.onclick = fn; $('acts').append(b) } $('acts').hidden = !list.length }
-const go = t => { tab = t; menu(false); paint(); slide() }
+let acts = ''
+function act(list) {
+  const was = acts; acts = list.map(a => a[0]).join(); $('acts').textContent = ''; for (const [t, fn] of list) { const b = document.createElement('button'); b.className = 'btn' + ($('acts').childElementCount ? '' : ' main plug'); b.textContent = t; b.onclick = fn; $('acts').append(b) } $('acts').hidden = !list.length
+  const way = n => calm.matches ? 'none' : `translate${narrow.matches ? 'Y' : 'X'}(${n}px)` // a new action slides in and plugs into the status
+  if (acts !== was) for (const b of $('acts').children) b.animate([{ opacity: 0, transform: way(28) }, { opacity: 1, transform: way(-3), offset: .7 }, { transform: 'none' }], { duration: 380, easing: OUT })
+}
+const go = (t, keys) => {
+  const k = Object.keys(TABS), d = Math.sign(k.indexOf(t) - k.indexOf(tab)); tab = t; menu(false); document.body.classList.toggle('wide', t === 'design'); paint(); slide()
+  if (d && !keys) parts($('t-' + t)).forEach((e, i) => enter(e, i, d * 16, 0)) // from the side its tab is on
+}
 const slide = () => { const b = $('b-' + tab); $('tabs').style.cssText = `--x:${b.offsetLeft}px;--w:${b.offsetWidth}px` } // the pill sits under the chosen tab
 const menu = on => { $('menu').classList.toggle('open', on); $('filter').setAttribute('aria-expanded', on) }
 function paint() {
   if (!H) return
-  const c = changed(), v = version(live)
+  const c = changed(), v = version(live), idle = $('next').hidden
   $('next').hidden = false; $('spin').toggleAttribute('hidden', !busy); $('next').setAttribute('aria-busy', !!busy)
   $('ver').textContent = `Version ${v}, ${lib.length} design skills`
   for (const t in TABS) { $('t-' + t).hidden = t !== tab; $('b-' + t).setAttribute('aria-selected', t === tab); $('b-' + t).tabIndex = t === tab ? 0 : -1 }
@@ -500,7 +893,7 @@ function paint() {
   for (const b of document.querySelectorAll('main .btn:not(a),main select,#code')) b.id === 'code' ? b.readOnly = !!busy : b.disabled = !!busy
   $('stop').disabled = false; $('stop').hidden = !(busy && ctl) && !busy.startsWith('Claude'); $('undo').hidden = !before
   const was = $('bump').value; $('bump').innerHTML = bumps(v).map(([n, w]) => `<option value="${n}">${n}, ${w}</option>`).join(''); if ([...$('bump').options].some(o => o.value === was)) $('bump').value = was
-  drawDiff(); drawSkills(); drawFiles()
+  drawDiff(); drawSkills(); drawFiles(); drawDesign()
   $('cloud').textContent = `The last cloud file built holds ${st.packed}. ${st.packed === v ? 'That matches this PC.' : `This PC has ${v}.`}`
   $('show').hidden = !packTo
   if (busy) { step(busy); act([]) }
@@ -510,6 +903,8 @@ function paint() {
   else if (st.upload) { step(`Upload the cloud file for ${st.upload} on claude.ai, replacing the old Hyper Mode.`); act([['Show the file', reveal], ['Uploaded', async () => { delete st.upload; await keep(); paint() }]]) }
   else if (st.packed !== v) { step('The cloud copy is behind this PC.'); act([['Build the cloud copy', () => { go('versions'); pack() }]]) }
   else { step(''); act([]); $('next').hidden = true } // nothing waits
+  if (tab === 'design' && !busy && !clash.length && c.length) $('next').hidden = true // its own bar has the button
+  if (idle && !$('next').hidden) enter($('next'))
 }
 const reveal = () => D.shell.showItemInFolder(win(packTo)).catch(e => show('pout', { ok: false, text: e.message }))
 function drawFiles() {
@@ -535,7 +930,7 @@ $('install').onclick = () => {
     const want = $('bump').value, old = draft[PJ], next = { ...draft, [PJ]: old.replace(/("version":\s*")[^"]+/, (_, a) => a + want) }
     await setDraft(next); const r = await check(); show('res', r)
     if (!r.ok) { await setDraft({ ...next, [PJ]: old }); return }
-    await swap(next, 'before ' + want); $('ok').checked = false; await drawBacks()
+    await swap(next, 'before ' + want); $('ok').checked = false; click(); await drawBacks()
   })
 }
 $('send').onclick = ask; $('ideas').onclick = ideas; $('stop').onclick = () => ctl?.abort(); $('ask').oninput = remember
@@ -545,18 +940,22 @@ $('sundo').onclick = () => job('Undoing…', () => skillUndo(), 'found')
 $('find').oninput = () => { shown = 60; drawSkills() }
 $('menu').onchange = e => { kind = e.target.value; shown = 60; drawSkills(); $('menu').querySelector(':checked').focus() }
 $('filter').onclick = () => menu(!$('menu').classList.contains('open'))
-$('add').onclick = () => { const on = $('adder').hidden; $('adder').hidden = !on; $('add').classList.toggle('on', on); $('add').setAttribute('aria-expanded', on); if (on) { $('src').focus({ preventScroll: true }); $('adder').scrollIntoView({ block: 'nearest' }) } }
+$('add').onclick = () => { const on = $('adder').hidden; $('adder').hidden = !on; $('add').classList.toggle('on', on); $('add').setAttribute('aria-expanded', on); if (on) { enter($('adder'), 0, 0, -8); $('src').focus({ preventScroll: true }); $('adder').scrollIntoView({ block: 'nearest' }) } }
 for (const ev of ['pointerdown', 'focusin']) document.addEventListener(ev, e => { if (!e.target.closest?.('#menu,#filter')) menu(false) })
 document.addEventListener('keydown', e => { if (e.key === 'Escape' && $('menu').classList.contains('open')) { menu(false); $('filter').focus() } })
 addEventListener('resize', () => { if (!H) return; slide(); if (tab === 'skills' && colCount() !== cols) drawSkills() })
 $('tabs').innerHTML = '<i></i>' + Object.entries(TABS).map(([k, t]) => `<button role="tab" id="b-${k}" aria-controls="t-${k}">${t}</button>`).join('')
 for (const t in TABS) $('b-' + t).onclick = () => go(t)
-$('tabs').onkeydown = e => { const k = Object.keys(TABS), d = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (d) { go(k[(k.indexOf(tab) + d + k.length) % k.length]); $('b-' + tab).focus() } }
+$('tabs').onkeydown = e => { const k = Object.keys(TABS), d = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (d) { go(k[(k.indexOf(tab) + d + k.length) % k.length], true); $('b-' + tab).focus() } }
 
-function icon() {
+$('spin').innerHTML = $('logo').innerHTML
+function icon() { // the logo on its tile, as the app's icon
+  const [a, b] = [...$('logo').children].map(p => new Path2D(p.getAttribute('d')))
   const c = document.createElement('canvas'); c.width = c.height = 256; const g = c.getContext('2d')
-  g.fillStyle = '#1d4ed8'; g.beginPath(); g.roundRect(8, 8, 240, 240, 52); g.fill()
-  g.fillStyle = '#fff'; g.fillRect(70, 62, 30, 132); g.fillRect(156, 62, 30, 132); g.fillRect(100, 113, 56, 30)
+  g.fillStyle = '#101312'; g.beginPath(); g.roundRect(8, 8, 240, 240, 52); g.fill()
+  g.translate(128, 128); g.scale(.68, .68); g.translate(-128, -128)
+  g.fillStyle = '#fff'; g.fill(a)
+  g.fillStyle = '#c6f536'; g.fill(b)
   return c.toDataURL('image/png')
 }
 // Claude's own memory note on the mod, in whichever project it was written.
@@ -565,11 +964,12 @@ async function findNotes(at) {
   return ''
 }
 async function open() {
-  document.body.classList.add('app'); step('Opening the mod…'); act([])
+  const app = () => document.body.classList.add('app'); if (document.body.classList.contains('boot')) app(); else fly(app)
+  step('Opening the mod…'); act([])
   try {
     const home = (await D.os.homedir()).replace(/\\/g, '/'), C = home + '/.claude'
     MODS = C + '/mods'; LIVE = MODS + '/hyper-mode'; WORK = C + '/hyper-mode-workshop'; DRAFT = WORK + '/draft/hyper-mode'; BACK = C + '/backups/workshop'; NOTES = await findNotes(C + '/projects')
-    await load(); H = home; $('tabs').hidden = false; $('away').hidden = true; await drawBacks(); paint(); slide()
+    await load(); H = home; $('tabs').hidden = false; $('away').hidden = true; await drawBacks(); paint(); slide(); if (!document.body.classList.contains('boot')) arrive()
   } catch (e) {
     step(e.message.startsWith('EPERM') ? 'This app needs your permission to open the mod on this PC.' : e.message)
     act([['Try again', open], ...(e.message.startsWith('EPERM') ? [['Permissions', () => D.permissions.manage().then(open, x => step(x.message))]] : [])])
@@ -589,6 +989,7 @@ async function start() {
   else if (s === 'available') { step('Install this as an app to start.'); act([['Install the app', () => D.install.request().then(done, e => step(e.message))]]) }
   else step('Open this page in the Claude desktop app to install it.')
 }
-start().catch(e => step(e.message))
+setTimeout(lift, 3000) // never wait longer than this for the mod to load
+start().catch(e => step(e.message)).finally(lift)
 }
 </script></body></html>

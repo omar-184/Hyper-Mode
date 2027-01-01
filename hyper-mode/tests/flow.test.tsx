@@ -427,11 +427,11 @@ describe('the mode rules', () => {
 })
 
 describe('ADHD mode', () => {
-  test('starts off in a new chat', async ($, on) => {
+  test('starts on in a new chat', async ($, on) => {
     const w = world(on)
     await $.session.start(START)
     await $.prompt.submit(typed('one'))
-    expect(w.sent[0]?.context.join().includes('ADHD mode is on')).toBe(false)
+    expect(w.sent[0]?.context.join().includes('ADHD mode is on')).toBe(true)
   })
 
   test('gives every chat the whole skill once, then a reminder with every message', async ($, on) => {

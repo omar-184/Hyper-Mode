@@ -170,7 +170,7 @@ describe('the prompt check', () => {
   })
 })
 
-test('the modes add up, and ADHD is not named', () => {
+test('the modes add up, and ADHD is on without being named', () => {
   expect(inForce('off', false, true)).toEqual(['adhd'])
   expect(inForce('run', true, true)).toEqual(['run', 'clinical', 'adhd'])
   expect(modeName('run', true)).toBe('Run + Clinical')

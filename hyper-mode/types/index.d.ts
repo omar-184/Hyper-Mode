@@ -28,7 +28,7 @@ export type Card = {
 /** Kept with the conversation: a resumed chat has it back, and an edited message puts back what stood then. */
 export type Chat = {
   mode: Mode
-  /** Off in a new chat until the person switches it on. */
+  /** On in every chat until the person stops it in that one. */
   isAdhd: boolean
   /** Like the mode, these belong to this chat alone: a new one starts with both off. */
   isClinical: boolean
@@ -105,6 +105,47 @@ export type RepoState = {
   pages: PagesState | null
 }
 
+/** What a look can style by itself. `main` is the button to press, `button` every other one. */
+export type LookPart = 'row' | 'mode' | 'step' | 'main' | 'button' | 'link' | 'panel' | 'section' | 'title' | 'body' | 'hint'
+
+export type LookStyle = {
+  /** A color name that follows Claude's theme, or a raw one such as `#c6f536`. */
+  color?: string
+  background?: string
+  border?: 'round' | 'single'
+  borderColor?: string
+  padX?: 'xs' | 'sm' | 'md' | 'lg' | 'xl' | 0
+  padY?: 'xs' | 'sm' | 'md' | 'lg' | 'xl' | 0
+  gap?: 'xs' | 'sm' | 'md' | 'lg' | 'xl' | 0
+  size?: 'caption' | 'footnote' | 'body' | 'heading' | 'title'
+  weight?: 'regular' | 'medium' | 'semibold' | 'bold'
+  mono?: boolean
+}
+
+export type RowPart = 'mode' | 'step' | 'moves' | 'links' | 'more' | 'hide'
+export type PanelPart = 'mode' | 'design' | 'next' | 'you' | 'left' | 'usage' | 'publish' | 'finish' | 'handoff'
+
+/** How the row and the panel are drawn. What a look leaves out is drawn as Claude does. */
+export type Look = {
+  parts?: Partial<Record<LookPart, LookStyle>>
+  /** The order of the row's parts and of the panel's sections, and the ones left out. */
+  row?: RowPart[]
+  rowHidden?: RowPart[]
+  panel?: PanelPart[]
+  panelHidden?: PanelPart[]
+  /** Parts put at a spot of their own. Only the desktop app draws them there, and only where the window is wide enough. */
+  rowAt?: Partial<Record<RowPart, LookSpot>>
+  panelAt?: Partial<Record<PanelPart, LookSpot>>
+  /** Other words for the fixed ones: the usual text, and what to show in its place. */
+  words?: Record<string, string>
+}
+
+/** From the top left corner of the row or the panel, in character cells; `w` and `h` are the room the part takes. */
+export type LookSpot = { x: number; y: number; w: number; h: number }
+
+/** A look picked in a chat, and the one the workshop had chosen at that moment. */
+export type LookChoice = { name: string; over: string }
+
 declare module 'claude-code' {
   interface PluginState {
     'hyper-mode': {
@@ -112,6 +153,7 @@ declare module 'claude-code' {
       view: Shaped<View>
       project: Shaped<Project>
       repos: Shaped<RepoState[]>
+      look: Shaped<LookChoice>
     }
   }
 }

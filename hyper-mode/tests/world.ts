@@ -1,3 +1,4 @@
+import { CURRENT } from '../hooks/looks'
 import { mock } from 'claude-code/testing'
 import type { MockClock } from 'claude-code/testing'
 import type { On } from 'claude-code'
@@ -47,7 +48,8 @@ export function world(on: On): World {
     turns: 0,
     limits: [],
   }
-  on('store.get', (_, e) => ({ value: made.store[e.key] }) as never)
+  // These tests read the plain look's words and sections, whichever look the workshop has in use.
+  on('store.get', (_, e) => ({ value: made.store[e.key] ?? (e.key === 'look' ? { name: "Claude's own", over: CURRENT } : undefined) }) as never)
   on('store.set', (_, e) => {
     made.store[e.key] = e.value
 

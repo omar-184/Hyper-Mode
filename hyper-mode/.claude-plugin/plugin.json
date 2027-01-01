@@ -1,6 +1,6 @@
 {
   "name": "hyper-mode",
-  "version": "0.5.1",
+  "version": "0.6.0",
   "description": "Work modes, a design skill library, the next step, one-approval finish, handoff notes, a prompt check, usage-limit resume and publish status, in one row and one panel",
   "author": { "name": "omar-184", "url": "https://github.com/omar-184" },
   "homepage": "https://github.com/omar-184/Hyper-Mode",

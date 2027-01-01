@@ -1,12 +1,15 @@
-import type { EngineInterface, RenderChildren, RenderElement, RenderSurface, SessionRateLimit } from 'claude-code'
+import type { EngineInterface, RenderChildren, RenderElement, RenderSurface, SessionRateLimit, TextProps } from 'claude-code'
 
-import type { DesignType, Note, RepoState } from '../types'
+import type { DesignType, Note, PanelPart, RepoState } from '../types'
 import { pressFinish, pressHandoff, pressLoad, setDesignSkills, toggleDesignType, toggleTick } from './actions'
 import { getLibrary } from './design'
 import { getRepos, repoWords, siteWords } from './publish'
 import type { Words } from './publish'
 import type { Kit } from './row'
 import { modeButtons, moveButtons, moveText, switchButton } from './row'
+import { arrange, lookName, PANEL_PARTS, roomFor, spotsOf, wearLook } from './skin'
+import type { Skin } from './skin'
+import { LOOKS } from './looks'
 import { getChat, getProject, getView, setView } from './state'
 import { ADHD_HINT, CLINICAL_HINT, DESIGN_HINT, DESIGN_NAMES, DESIGN_TYPES, inList, MODE_HINTS, modeName, STEP_NAMES, STEPS } from './text'
 import { ago, inWords, longName, resetTime } from './usage'
@@ -15,8 +18,10 @@ const MAX_LEFT = 5
 const MAX_SKILLS = 12
 const TONES: Record<Words['tone'], string> = { good: 'success', busy: 'warning', bad: 'error' }
 
-export async function drawPanel($: EngineInterface, kit: Kit, surface: RenderSurface, isSmall: boolean): Promise<RenderElement> {
-  const { Box, Text, Button } = kit
+export async function drawPanel($: EngineInterface, skin: Skin, surface: RenderSurface, isSmall: boolean, columns: number): Promise<RenderElement> {
+  const { kit, look, word } = skin
+  const { Box, Button } = kit
+  const Text = ((props: TextProps & { children?: unknown }) => kit.Text({ ...skin.text('body'), ...props } as never)) as Kit['Text']
   const now = await $.clock.now()
   const { mode, isAdhd, isClinical, isDesign, designTypes, designOff, card } = await getChat($)
   const view = await getView($)
@@ -26,7 +31,7 @@ export async function drawPanel($: EngineInterface, kit: Kit, surface: RenderSur
   if (isSmall) {
     return (
       <Box flexDirection="column">
-        <Text weight="semibold">{modeName(mode, isClinical, isDesign) || 'No mode'}</Text>
+        <Text weight="semibold">{word(modeName(mode, isClinical, isDesign) || 'No mode')}</Text>
         <Text wrap="wrap" maxLines={3}>
           {isBusy ? 'Claude is working.' : card === null ? 'No next step yet.' : moveText(card)}
         </Text>
@@ -35,8 +40,10 @@ export async function drawPanel($: EngineInterface, kit: Kit, surface: RenderSur
   }
 
   const section = (title: string, body: RenderChildren) => (
-    <Box flexDirection="column" gap="xs">
-      <Text weight="semibold">{title}</Text>
+    <Box flexDirection="column" gap="xs" {...skin.box('section')}>
+      <Text weight="semibold" {...skin.text('title')}>
+        {title}
+      </Text>
       {body}
     </Box>
   )
@@ -51,8 +58,8 @@ export async function drawPanel($: EngineInterface, kit: Kit, surface: RenderSur
     </Box>
   )
   const hint = (text: string) => (
-    <Text dimColor size="footnote" wrap="wrap">
-      {text}
+    <Text size="footnote" {...skin.text('hint', true)} wrap="wrap">
+      {word(text)}
     </Text>
   )
 
@@ -172,17 +179,18 @@ export async function drawPanel($: EngineInterface, kit: Kit, surface: RenderSur
   const { rateLimits } = await $.session.usage()
   const repos = await getRepos($)
 
-  return (
-    <Box flexDirection="column" gap="md" padding={surface === 'terminal' ? 0 : 'sm'}>
-      {section('Mode', [
+  const drawn: Record<PanelPart, RenderChildren> = {
+    mode:
+      section(word('Mode'), [
         <Box flexWrap="wrap" gap={1}>
           {modeButtons($, kit, mode)}
         </Box>,
         hint(MODE_HINTS[mode]),
         between(hint(CLINICAL_HINT), switchButton($, kit, 'Clinical', isClinical)),
         between(hint(ADHD_HINT), switchButton($, kit, 'ADHD', isAdhd)),
-      ])}
-      {section('Design', [
+      ]),
+    design:
+      section(word('Design'), [
         between(
           hint(skills.length === 0 ? 'This copy of Hyper Mode has no design library, so this does nothing here.' : DESIGN_HINT),
           switchButton($, kit, 'Design', isDesign),
@@ -198,9 +206,10 @@ export async function drawPanel($: EngineInterface, kit: Kit, surface: RenderSur
           </Button>
         ),
         ...(skills.length > 0 && fold.isOpen ? DESIGN_TYPES.map(designRow) : []),
-      ])}
-      {(card !== null || isBusy) &&
-        section('Next', [
+      ]),
+    next:
+      (card !== null || isBusy) &&
+        section(word('Next'), [
           isBusy ? (
             <Text dimColor>Claude is working.</Text>
           ) : (
@@ -213,21 +222,26 @@ export async function drawPanel($: EngineInterface, kit: Kit, surface: RenderSur
               </Box>
             )
           ),
-        ])}
-      {card !== null &&
+        ]),
+    you:
+      card !== null &&
         card.by !== 'you' &&
         card.you.length > 0 &&
-        section('For you', card.you.map(item => <Text wrap="wrap">• {item}</Text>))}
-      {card !== null &&
+        section(word('For you'), card.you.map(item => <Text wrap="wrap">• {item}</Text>)),
+    left:
+      card !== null &&
         card.left.length > 0 &&
-        section(`Left (${card.left.length})`, [
+        section(`${word('Left')} (${card.left.length})`, [
           ...card.left.slice(0, MAX_LEFT).map(item => <Text wrap="wrap">• {item}</Text>),
           card.left.length > MAX_LEFT && <Text dimColor>and {card.left.length - MAX_LEFT} more</Text>,
-        ])}
-      {rateLimits.length > 0 && section('Usage', rateLimits.map(bar))}
-      {repos.length > 0 && section('Publish', repos.map(repoRow))}
-      {repos.length > 0 &&
-        section('Finish', [
+        ]),
+    usage:
+      rateLimits.length > 0 && section(word('Usage'), rateLimits.map(bar)),
+    publish:
+      repos.length > 0 && section(word('Publish'), repos.map(repoRow)),
+    finish:
+      repos.length > 0 &&
+        section(word('Finish'), [
           <Box flexWrap="wrap" gap={1}>
             {STEPS.map(step => (
               <Button
@@ -235,7 +249,7 @@ export async function drawPanel($: EngineInterface, kit: Kit, surface: RenderSur
                 label={`${STEP_NAMES[step]}, ${ticks.includes(step) ? 'ticked' : 'not ticked'}`}
                 onPress={() => toggleTick($, step)}
               >
-                {ticks.includes(step) ? '☑' : '☐'} {STEP_NAMES[step]}
+                {ticks.includes(step) ? '☑' : '☐'} {word(STEP_NAMES[step])}
               </Button>
             ))}
           </Box>,
@@ -247,11 +261,34 @@ export async function drawPanel($: EngineInterface, kit: Kit, surface: RenderSur
             ),
             ticks.length > 0 && <Button key="finish" label="Finish" variant="primary" onPress={() => pressFinish($, ticks)} />,
           ),
-        ])}
-      {section('Handoff', [
+        ]),
+    handoff:
+      section(word('Handoff'), [
         between(hint('Save where you are for the next chat in this folder.'), <Button key="handoff" label="Save" onPress={() => pressHandoff($)} />),
         ...notes.map(noteRow),
-      ])}
+      ]),
+  }
+  const names = Object.keys(LOOKS)
+  const worn = await lookName($)
+  const shown = arrange(PANEL_PARTS, look.panel, look.panelHidden)
+  const spots = spotsOf(look.panelAt, shown, surface, columns)
+
+  return (
+    <Box flexDirection="column" gap="md" padding={surface === 'terminal' ? 0 : 'sm'} {...skin.box('panel')} minHeight={roomFor(spots).minHeight}>
+      {shown.filter(part => !spots.some(([free]) => free === part)).map(part => drawn[part])}
+      {names.length > 1 &&
+        section('Look', (
+          <Box flexWrap="wrap" gap={1}>
+            {names.map(name => (
+              <Button key={`look-${name}`} label={name} variant={name === worn ? 'primary' : 'secondary'} onPress={() => wearLook($, name)} />
+            ))}
+          </Box>
+        ))}
+      {spots.map(([part, { x, y, w }]) => (
+        <Box position="absolute" left={x} top={y} width={w} flexDirection="column">
+          {drawn[part]}
+        </Box>
+      ))}
     </Box>
   )
 }

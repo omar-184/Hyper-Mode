@@ -10,6 +10,7 @@ import { cutKeys, findBlanks } from './guard'
 import { drawPanel } from './panel'
 import { afterCommand, refreshSoon } from './publish'
 import { drawRow } from './row'
+import { loadLook, skinOf } from './skin'
 import { getChat, getView, loadProject, NAME, setChat, setView } from './state'
 import { ADHD_HINT, ALWAYS, blanksLeft, CLINICAL_HINT, DESIGN_HINT, keysRemoved, MODE_HINTS, MODE_NAMES, rulesOf } from './text'
 import { isLimitNotice, longName, newlyTight, statusLine } from './usage'
@@ -32,6 +33,7 @@ export const register: Register = on => {
       argumentHint: '[plan | run | check | off | clinical | clinical off | design | design off | adhd | adhd off]',
     })
     await loadProject($)
+    await loadLook($)
     // A reload drops timers: the wait for a usage reset is put back, a countdown is not.
     await setView($, { countdown: null })
     const { armed } = await getView($)
@@ -238,10 +240,10 @@ export const register: Register = on => {
       return next(e)
     }
 
-    return (await drawRow($, $.ui.resolve(e), e.props.isWorking, e.props.bodyColumns)) ?? next(e)
+    return (await drawRow($, await skinOf($, $.ui.resolve(e), e.surface), e.props.isWorking, e.props.bodyColumns)) ?? next(e)
   })
 
-  on('ui.render', { component: 'Pane', requestId: 'hyper-mode' }, ($, e) =>
-    drawPanel($, $.ui.resolve(e), e.surface, e.props.placement === 'widget'),
+  on('ui.render', { component: 'Pane', requestId: 'hyper-mode' }, async ($, e) =>
+    drawPanel($, await skinOf($, $.ui.resolve(e), e.surface), e.surface, e.props.placement === 'widget', e.props.bodyColumns),
   )
 }
